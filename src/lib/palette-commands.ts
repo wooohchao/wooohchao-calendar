@@ -1,6 +1,6 @@
 import { ShortcutId } from "@/lib/shortcuts"
 
-export const COMMAND_GROUPS = ["Calendar", "View", "Navigation", "General"] as const
+export const COMMAND_GROUPS = ["日历", "视图", "导航", "通用"] as const
 export type CommandGroup = (typeof COMMAND_GROUPS)[number]
 
 export type PaletteSubmenu = "themes" | "calendar-groups"
@@ -31,22 +31,22 @@ export interface SubmenuConfig {
 }
 
 export const PALETTE_COMMANDS: readonly PaletteCommand[] = [
-  { id: "add-event", group: "Calendar" },
-  { id: "duplicate-event", group: "Calendar" },
-  { id: "search", group: "Calendar", label: "Search events…" },
-  { id: "month", group: "View" },
-  { id: "week", group: "View" },
-  { id: "board", group: "View" },
-  { id: "toggle-week-numbers", group: "View", label: "Toggle week numbers" },
+  { id: "add-event", group: "日历" },
+  { id: "duplicate-event", group: "日历" },
+  { id: "search", group: "日历", label: "搜索日程…" },
+  { id: "month", group: "视图" },
+  { id: "week", group: "视图" },
+  { id: "board", group: "视图" },
+  { id: "toggle-week-numbers", group: "视图", label: "切换周数显示" },
   {
     id: "switch-group",
-    group: "View",
-    label: "Switch calendar group…",
+    group: "视图",
+    label: "切换日历分组…",
     submenu: "calendar-groups",
   },
-  { id: "go-to-date", group: "Navigation", label: "Go to date…", page: "go-to-date" },
-  { id: "today", group: "Navigation" },
-  { id: "toggle-theme", group: "General", label: "Set theme…", submenu: "themes" },
-  { id: "settings", group: "General" },
-  { id: "shortcuts", group: "General" },
+  { id: "go-to-date", group: "导航", label: "跳转到日期…", page: "go-to-date" },
+  { id: "today", group: "导航" },
+  { id: "toggle-theme", group: "通用", label: "选择主题…", submenu: "themes" },
+  { id: "settings", group: "通用" },
+  { id: "shortcuts", group: "通用" },
 ]

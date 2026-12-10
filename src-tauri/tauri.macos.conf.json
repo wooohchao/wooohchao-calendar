@@ -10,7 +10,8 @@
         "trafficLightPosition": {
           "x": 16,
           "y": 30
-        }
+        },
+        "title": "calendar"
       }
     ]
   }

@@ -44,10 +44,8 @@ export function useDragToCreateDays(scrollContainerRef: RefObject<HTMLDivElement
           : nearest
       }, null)
       const segmentRect = segment?.getBoundingClientRect() ?? originEl.getBoundingClientRect()
-      const snapshotRect =
-        segment?.dataset.createSelection === "full"
-          ? new DOMRect(pointer.x, segmentRect.top, 0, segmentRect.height)
-          : new DOMRect(segmentRect.left, segmentRect.top, segmentRect.width, segmentRect.height)
+      // Wide partial weeks can overflow just like full weeks. Anchor at release.
+      const snapshotRect = new DOMRect(pointer.x, segmentRect.top, 0, segmentRect.height)
       const range = daySelectionRange(selection)
 
       openDayDraft(

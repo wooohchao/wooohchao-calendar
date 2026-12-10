@@ -35,7 +35,7 @@ export const DatePicker = ({
             className,
           )}
         >
-          {date ? formattedDate : "Select date"}
+          {date ? formattedDate : "选择日期"}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto overflow-hidden p-0" align="start">

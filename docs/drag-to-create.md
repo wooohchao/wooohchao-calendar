@@ -50,8 +50,10 @@ through the normal all-day lane algorithm as though it were the appended draft
 event. Overlapping bars therefore move to their eventual positions during the
 drag and stay there after release. Only the true range ends are rounded. On
 release, the popover receives an all-day `[start, end)` range whose end is the
-day after the last selected date, and anchors to a snapshot of the segment
-nearest the pointer.
+day after the last selected date. The popover uses the release pointer’s horizontal
+position and a snapshot of the nearest segment’s vertical bounds, with zero anchor
+width. Partial weeks can be too wide to fit a popover on either side just like full
+weeks, so both use this point anchor.
 
 The week all-day lane could reuse this date-range controller in the future; its
 cells and headers already expose `data-drop-day`. It would need to opt its

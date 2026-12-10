@@ -118,16 +118,14 @@ export function CommandPalette({
         }}
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Command palette</DialogTitle>
-          <DialogDescription>Search for a command to run</DialogDescription>
+          <DialogTitle>命令面板</DialogTitle>
+          <DialogDescription>搜索要执行的命令</DialogDescription>
         </DialogHeader>
 
         {/* cmdk's fuzzy filter would hide the date page's single dynamic result, so we disable it: */}
         <Command shouldFilter={!isGoToDatePage} onKeyDown={handleKeyDown}>
           <CommandInput
-            placeholder={
-              isGoToDatePage ? "Type a date…" : submenu ? submenu.placeholder : "Type a command…"
-            }
+            placeholder={isGoToDatePage ? "输入日期…" : submenu ? submenu.placeholder : "输入命令…"}
             value={search}
             onValueChange={setSearch}
           />
@@ -198,7 +196,7 @@ function CommandListContent({
 
   return (
     <>
-      <CommandEmpty>No commands found.</CommandEmpty>
+      <CommandEmpty>没有找到命令。</CommandEmpty>
       <RootCommands submenus={submenus} goToPage={goToPage} run={run} handlers={handlers} />
     </>
   )
@@ -264,13 +262,13 @@ function GoToDatePage({
   if (!date) {
     return (
       <div className="text-muted-foreground px-3 py-6 text-center text-sm">
-        {search ? "No matching date" : `e.g. "5 Sep", "next sunday"...`}
+        {search ? "没有匹配的日期" : `e.g. "5 Sep", "next sunday"...`}
       </div>
     )
   }
 
   return (
-    <CommandGroup heading="Go to date">
+    <CommandGroup heading="跳转到日期">
       {/* A constant value keeps cmdk's selection stable as the label changes. */}
       <CommandItem value="go-to-date-result" onSelect={() => onSelect(date)}>
         {formatLongDate(date)}
@@ -291,15 +289,15 @@ function PaletteFooter({ escAction }: { escAction: "close" | "back" }) {
             <ArrowRightIcon className="rotate-90" />
           </Kbd>
         </KbdGroup>
-        navigate
+        导航
       </span>
       <span className="flex items-center gap-1.5">
         <Kbd>Enter</Kbd>
-        select
+        选择
       </span>
       <span className="flex items-center gap-1.5">
         <Kbd>Esc</Kbd>
-        {escAction}
+        {escAction === "close" ? "关闭" : "返回"}
       </span>
     </div>
   )

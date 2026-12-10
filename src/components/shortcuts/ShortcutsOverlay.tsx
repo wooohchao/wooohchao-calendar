@@ -40,10 +40,10 @@ export function ShortcutsOverlay({ open, onClose }: { open: boolean; onClose: ()
       <SheetContent className="w-full gap-0 p-0 sm:max-w-md">
         <SheetHeader className="shrink-0 gap-4 border-b p-5">
           <div className="flex items-center justify-between gap-4">
-            <SheetTitle className="text-lg">Keyboard shortcuts</SheetTitle>
+            <SheetTitle className="text-lg">快捷键</SheetTitle>
 
             <SheetClose asChild>
-              <Button variant="ghost" size="icon-sm" aria-label="Close keyboard shortcuts">
+              <Button variant="ghost" size="icon-sm" aria-label="关闭快捷键列表">
                 <CloseIcon />
               </Button>
             </SheetClose>
@@ -56,8 +56,8 @@ export function ShortcutsOverlay({ open, onClose }: { open: boolean; onClose: ()
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Find keyboard shortcuts"
-              aria-label="Find keyboard shortcuts"
+              placeholder="查找快捷键"
+              aria-label="查找快捷键"
               ghost={false}
               className="h-10 pr-3 pl-9"
             />
@@ -72,7 +72,7 @@ export function ShortcutsOverlay({ open, onClose }: { open: boolean; onClose: ()
               ))}
             </div>
           ) : (
-            <p className="text-muted-foreground py-10 text-center text-sm">No shortcuts found</p>
+            <p className="text-muted-foreground py-10 text-center text-sm">没有找到快捷键</p>
           )}
         </div>
       </SheetContent>
@@ -111,7 +111,7 @@ function ShortcutRow({ shortcut }: { shortcut: ShortcutDef }) {
           .filter((binding) => !binding.hidden)
           .map((binding, i) => (
             <span key={binding.keys} className="flex items-center gap-1.5">
-              {i > 0 && <span className="text-muted-foreground text-xs">or</span>}
+              {i > 0 && <span className="text-muted-foreground text-xs">或</span>}
               <ShortcutKeys keys={binding.keys} />
             </span>
           ))}

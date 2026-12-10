@@ -4,7 +4,7 @@ The month view is a vertically-stacked, endlessly-scrollable grid of week rows.
 Two things move independently and must never be confused:
 
 - **Scroll position** — where the viewport is. Moved by the user, and by deliberate
-  navigation, with the month-view snap animator landing user scrolls on week rows.
+  navigation, with native momentum on macOS and week-row alignment on Linux.
 - **Active date** — the highlighted day that drives the header's month label, the
   minical, and keyboard navigation. Stays selected while the user scrolls.
 
@@ -18,31 +18,15 @@ Two things move independently and must never be confused:
   scrolling. The grid stays fully scrollable while events are still loading, when no
   calendars are visible, and when the calendar is empty.
 
-### Week-row snapping
+### Scrolling and week-row alignment
 
-User scrolls land on a week boundary. Snapping is off during initial positioning,
-event drags, drag-to-create selections, and when reduced motion is requested.
-Programmatic scrolls (the initial anchor, jump navigation, the row-height rescale on
-resize, and the prepend correction) always target a row multiple, so they never
-fight the snap. There are two implementations, chosen once at startup by platform:
-
-**macOS: native CSS scroll snap.** The scroller gets `scroll-snap-type: y mandatory`
-and `src/components/main/month-view/WeekSnapPoints.tsx` renders an invisible 1px
-`scroll-snap-align: start` sentinel per loaded week. The week rows are virtualized,
-so they cannot be the snap areas: a fling needs targets ahead of the rendered
-window. Weeks containing the 1st are `scroll-snap-stop: always`, so a fling never
-skips past a month boundary (as in Notion Calendar). WebKit's Mac port folds the snap
-into the trackpad momentum itself, so there is no JS animation and no input tracking.
-
-- Snapping is toggled off by removing the snap classes while a drag or selection is
-  active: both autoscrollers move the container with per-frame `scrollBy` calls that a
-  mandatory snap would clamp back to the current row. The snap re-engages on drop.
-- During a prepend, native snapping is disabled in the render that moves the sentinels
-  and stays disabled until `scrollend` (with a short fallback). Re-enabling it on the
-  next frame can make WebKit resume toward its stale, pre-prepend momentum target. A
-  row-height change only needs the snap areas hidden for the correction frame.
-- A prepend that lands mid-fling stops WebKit's momentum at the corrected position.
-  This is the one case that still needs physical trackpad verification.
+**macOS: native continuous scrolling.** Trackpad and mouse scrolling, including
+momentum, remain under WebKit's control. There are no CSS snap points or month-start
+hard stops. The previous mandatory snapping added a second animation after wheel
+input ended (an isolated WebKit replay added 145 px over about half a second), making
+page movement feel uneven. Proximity snapping reproduced the extra animation too.
+Removing snap points eliminates that forced movement; intentional date navigation
+still brings the selected week into view, and prepend/resize anchoring is unchanged.
 
 **Linux (WebKitGTK): JS fling takeover.** WebKitGTK disables kinetic scrolling
 entirely once snap points exist ([WebKit bug 229037](https://bugs.webkit.org/show_bug.cgi?id=229037)),
@@ -111,3 +95,9 @@ user scrolls.
 - This visibility check also runs when the target date is already active, so "t"
   brings today back into view after scrolling away without changing the selection.
 - A jump changes the active date directly; scrolling into view does not select a day.
+
+## 菜单栏迷你日历
+
+菜单栏窗口按连续周虚拟滚动，固定年月与星期标题，不使用独立月份块或重复日期。接近边界时追加前后月份，稳定周起始日期 key 保持前插视口；“今天”、年月选择与上下箭头仅负责滚动定位，不改变连续日期结构。键盘按日、周、月移动焦点，Enter／空格选择。主月视图和迷你日历共用 `src/components/ui/month-boundary.tsx`，沿月初所在周绘制不占空间的阶梯边界线。
+
+迷你日历的跨月周前加入 28pt 留白与月份标签（跨年显示年份），虚拟列表按实际周高度计算定位与前插锚定。年月跳转将目标月的月中周居中显示，避免高窗口下导航基准与标题不一致。固定标题跟随视口中央周的中间日期，中央位于标签时采用同一周，避免标题提前切月又切回。

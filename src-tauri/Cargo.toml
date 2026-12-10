@@ -64,20 +64,24 @@ dirs = "5"
 tauri-plugin-log = "2.8.0"
 log = "0.4.29"
 tauri-plugin-deep-link = "2"
-tauri-plugin-updater = "2"
-tauri-plugin-process = "2"
 parking_lot = "0.12"
 semver = "1"
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider", "stream"] }
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
 futures-util = "0.3"
 tempfile = "3"
+tauri-plugin-autostart = "2"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = "0.2"
 
 [target.'cfg(target_os = "macos")'.dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
 mac-notification-sys = "=0.6.12"
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSNotification", "NSObject", "NSOperation", "NSString", "block2"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSWindow", "NSEvent", "NSScreen", "NSStatusItem", "NSStatusBarButton", "NSButton", "NSMenu"] }
 
 [target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
 tauri-plugin-single-instance = { version = "2.4.1", features = ["deep-link"] }

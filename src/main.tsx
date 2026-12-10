@@ -16,6 +16,7 @@ import { preloadCalendarData } from "@/lib/preload-data"
 import { ThemeProvider } from "@/themes/ThemeRegistry"
 import { AppWindow } from "@/windows/AppWindow"
 import { SettingsWindow } from "@/windows/SettingsWindow"
+import { TrayWindow } from "@/windows/TrayWindow"
 
 const params = new URLSearchParams(window.location.search)
 const appWindow = params.get("appWindow")
@@ -25,7 +26,8 @@ const appWindow = params.get("appWindow")
 void api.notifications.listen("system-tz-changed", (event) => setViewerTzid(event))
 
 async function bootstrap() {
-  const preload = appWindow === "settings" ? {} : await preloadCalendarData()
+  const preload =
+    appWindow === "settings" || appWindow === "tray" ? {} : await preloadCalendarData()
 
   const rootEl = document.getElementById("root")
 
@@ -41,7 +43,13 @@ async function bootstrap() {
             initialCalendars={preload.initialCalendars}
             initialDate={preload.initialDate}
           >
-            {appWindow === "settings" ? <SettingsWindow /> : <AppWindow preload={preload} />}
+            {appWindow === "settings" ? (
+              <SettingsWindow />
+            ) : appWindow === "tray" ? (
+              <TrayWindow />
+            ) : (
+              <AppWindow preload={preload} />
+            )}
           </CalendarStateProvider>
         </SettingsProvider>
       </ThemeProvider>

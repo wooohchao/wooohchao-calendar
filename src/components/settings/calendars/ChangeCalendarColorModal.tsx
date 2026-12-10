@@ -37,7 +37,7 @@ export function ChangeCalendarColorModal({
       await onSubmit(color)
       onClose()
     } catch (err) {
-      setError(getErrorMessage(err, "Failed to change calendar color"))
+      setError(getErrorMessage(err, "更改日历颜色失败"))
       setIsSaving(false)
     }
   }
@@ -52,10 +52,8 @@ export function ChangeCalendarColorModal({
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={submit} className="flex flex-col gap-6">
           <DialogHeader>
-            <DialogTitle>Change calendar color</DialogTitle>
-            <DialogDescription>
-              Choose a color for {calendar.name || calendar.slug}.
-            </DialogDescription>
+            <DialogTitle>更改日历颜色</DialogTitle>
+            <DialogDescription>选择颜色： {calendar.name || calendar.slug}.</DialogDescription>
           </DialogHeader>
 
           <div className="flex items-center gap-4">
@@ -65,7 +63,7 @@ export function ChangeCalendarColorModal({
               min="0"
               max="359"
               value={hue}
-              aria-label="Calendar color hue"
+              aria-label="日历色相"
               onChange={(event) => changeHue(Number(event.target.value))}
               className="h-3 w-full appearance-none rounded-full bg-[linear-gradient(to_right,#e05252,#e0e052,#52e052,#52e0e0,#5252e0,#e052e0,#e05252)] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-background [&::-webkit-slider-thumb]:bg-foreground [&::-webkit-slider-thumb]:shadow-sm"
             />
@@ -75,10 +73,10 @@ export function ChangeCalendarColorModal({
 
           <DialogFooter className="flex gap-2">
             <Button type="button" variant="secondary" onClick={onClose} disabled={isSaving}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? "Saving..." : "Save color"}
+              {isSaving ? "保存中…" : "保存颜色"}
             </Button>
           </DialogFooter>
         </form>

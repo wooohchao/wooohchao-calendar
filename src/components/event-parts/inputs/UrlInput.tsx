@@ -44,7 +44,7 @@ export const UrlInput = ({
             <LinkIcon />
           </InputGroupAddon>
           <InputGroupInput
-            placeholder="Add link"
+            placeholder="添加链接"
             value={value ?? ""}
             inputMode="url"
             autoCapitalize="off"
@@ -62,7 +62,7 @@ export const UrlInput = ({
           {url && (
             <InputGroupButton
               size="icon-xs"
-              aria-label="Open link"
+              aria-label="打开链接"
               className="mr-1 h-6! shrink-0 text-muted-foreground hover:text-foreground"
               onClick={() => openUrl(toOpenableUrl(url))}
             >

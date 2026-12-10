@@ -109,7 +109,7 @@ export function EventInfo({
         <div className="flex min-h-control-height items-center">
           <Textarea
             ref={summaryRef}
-            placeholder="Event Title"
+            placeholder="日程标题"
             value={summary ?? ""}
             className="text-base font-medium"
             readOnly={readonly}

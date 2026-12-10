@@ -36,8 +36,8 @@ export function DeleteEventProvider({ children }: { children: ReactNode }) {
   const closeDialog = () => setTargetEvent(null)
 
   const reportError = (procedure: string, err: unknown) => {
-    const message = getErrorMessage(err, "Failed to delete event")
-    toast.error("Failed to delete event", { description: message })
+    const message = getErrorMessage(err, "删除日程失败")
+    toast.error("删除日程失败", { description: message })
     console.error(`${procedure} failed:`, err)
   }
 

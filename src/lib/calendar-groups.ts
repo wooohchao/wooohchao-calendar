@@ -21,7 +21,7 @@ export function getGroupOptions(groups: CalendarGroups): string[] {
 
 // Capitalize for display; group names are lowercase config keys (e.g. "work").
 export function formatGroupName(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1)
+  return name === DEFAULT_GROUP ? "默认" : name.charAt(0).toUpperCase() + name.slice(1)
 }
 
 export function getStoredActiveGroup(storage: Storage): string {

@@ -47,8 +47,8 @@ export function RecurrenceEditProvider({ children }: { children: ReactNode }) {
   const closeDialog = () => setPendingEdit(null)
 
   const reportError = (err: unknown) => {
-    const message = getErrorMessage(err, "Failed to save event")
-    toast.error("Failed to save event", { description: message })
+    const message = getErrorMessage(err, "保存日程失败")
+    toast.error("保存日程失败", { description: message })
     console.error("recurring update failed:", err)
   }
 

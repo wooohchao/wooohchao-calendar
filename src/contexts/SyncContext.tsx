@@ -87,7 +87,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
 
         setPendingPreviews([])
       } catch (e) {
-        setSyncError(getErrorMessage(e, "Failed to sync calendars"))
+        setSyncError(getErrorMessage(e, "同步日历失败"))
       }
       syncLockRef.current = false
       setSyncStatus("idle")
@@ -112,7 +112,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       await api.sync.run(slugs)
       setPendingPreviews((prev) => prev.filter((p) => !slugs.includes(p.calendar_slug)))
     } catch (e) {
-      setSyncError(getErrorMessage(e, "Failed to sync calendars"))
+      setSyncError(getErrorMessage(e, "同步日历失败"))
     } finally {
       syncLockRef.current = false
       setSyncStatus("idle")
@@ -131,7 +131,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
       await api.sync.discardPendingChanges()
       setPendingPreviews((prev) => prev.filter((p) => !slugs.includes(p.calendar_slug)))
     } catch (e) {
-      setSyncError(getErrorMessage(e, "Failed to sync calendars"))
+      setSyncError(getErrorMessage(e, "同步日历失败"))
     } finally {
       syncLockRef.current = false
       setSyncStatus("idle")

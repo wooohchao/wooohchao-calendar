@@ -17,9 +17,10 @@ import {
 
 import { useSettings } from "@/contexts/SettingsContext"
 
+import { api, getErrorMessage } from "@/lib/api"
 import type { TimeFormat } from "@/lib/event-time"
 import type { FirstDayOfWeek } from "@/lib/event-time"
-import { checkForUpdate, promptAndInstall, type Update } from "@/lib/updater"
+import { isMacOS } from "@/lib/utils"
 
 export function GeneralPage() {
   return (
@@ -29,6 +30,7 @@ export function GeneralPage() {
       <WeekNumbersSection />
       <DataDirectorySection />
       <AutoSyncSection />
+      <StartupSection />
       <hr />
       <AboutSection />
     </SettingsContent>
@@ -40,7 +42,7 @@ const TimeFormatSection = () => {
 
   return (
     <div className="flex flex-col gap-2 w-[150px]">
-      <label className="text-sm">Time format</label>
+      <label className="text-sm">时间格式</label>
       <Select value={timeFormat} onValueChange={(v) => setTimeFormat(v as TimeFormat)}>
         <SelectTrigger className="w-full" ghost={false}>
           <SelectValue />
@@ -59,14 +61,14 @@ const FirstDayOfWeekSection = () => {
 
   return (
     <div className="flex flex-col gap-2 w-[150px]">
-      <label className="text-sm">Start week on</label>
+      <label className="text-sm">每周起始日</label>
       <Select value={firstDayOfWeek} onValueChange={(v) => setFirstDayOfWeek(v as FirstDayOfWeek)}>
         <SelectTrigger className="w-full" ghost={false}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="monday">Monday</SelectItem>
-          <SelectItem value="sunday">Sunday</SelectItem>
+          <SelectItem value="monday">星期一</SelectItem>
+          <SelectItem value="sunday">星期日</SelectItem>
         </SelectContent>
       </Select>
     </div>
@@ -85,7 +87,7 @@ const WeekNumbersSection = () => {
         onCheckedChange={(checked) => void setShowWeekNumbers(checked === true)}
       />
       <Label htmlFor={id} className="text-sm">
-        Show week numbers
+        显示周数
       </Label>
     </div>
   )
@@ -104,12 +106,10 @@ const AutoSyncSection = () => {
           onCheckedChange={(checked) => void setAutoSyncEnabled(checked === true)}
         />
         <Label htmlFor={id} className="text-sm">
-          Automatic sync
+          自动同步
         </Label>
       </div>
-      <p className="text-xs text-muted-foreground pl-7">
-        Uncheck if you prefer to manually push/pull changes.
-      </p>
+      <p className="text-xs text-muted-foreground pl-7">关闭后可手动同步更改。</p>
     </div>
   )
 }
@@ -125,11 +125,11 @@ const DataDirectorySection = () => {
 
   return (
     <div className="flex flex-col gap-2 w-[400px]">
-      <label className="text-sm">Data directory</label>
+      <label className="text-sm">数据目录</label>
       <div className="flex gap-2">
         <Input value={calendarDir} readOnly ghost={false} className="flex-1" />
         <Button variant="secondary" onClick={onChange}>
-          Change
+          更改
         </Button>
       </div>
     </div>
@@ -138,25 +138,68 @@ const DataDirectorySection = () => {
 
 const AboutSection = () => {
   const [version, setVersion] = useState<string | null>(null)
-  const [update, setUpdate] = useState<Update | null>(null)
 
   useEffect(() => {
     void getVersion().then(setVersion)
-    void checkForUpdate().then(setUpdate)
   }, [])
 
   return (
     <div className="flex flex-col gap-2 w-[400px]">
-      <label className="text-sm">About</label>
-      <p className="text-xs text-muted-foreground">renCal{version ? ` v${version}` : ""}</p>
-      {update && (
-        <button
-          type="button"
-          onClick={() => void promptAndInstall(update)}
-          className="text-xs text-primary hover:underline cursor-pointer w-fit"
-        >
-          {"There's an update available"}
-        </button>
+      <label className="text-sm">关于</label>
+      <p className="text-xs text-muted-foreground">calendar{version ? ` v${version}` : ""}</p>
+    </div>
+  )
+}
+
+const StartupSection = () => {
+  const id = useId()
+  const [enabled, setEnabled] = useState<boolean | null>(null)
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState("")
+
+  useEffect(() => {
+    void api.autostart
+      .isEnabled()
+      .then(setEnabled)
+      .catch((error: unknown) => {
+        setError(getErrorMessage(error, "无法读取自启动状态"))
+      })
+  }, [])
+
+  const changeStartup = async (checked: boolean) => {
+    setPending(true)
+    setError("")
+    try {
+      if (checked) await api.autostart.enable()
+      else await api.autostart.disable()
+      setEnabled(checked)
+    } catch (error) {
+      setError(getErrorMessage(error, "无法更改自启动设置"))
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <div className="flex w-[400px] flex-col gap-1">
+      <div className="flex items-center gap-2">
+        <Checkbox
+          id={id}
+          checked={enabled === true}
+          disabled={enabled === null || pending}
+          onCheckedChange={(checked) => void changeStartup(checked === true)}
+        />
+        <Label htmlFor={id} className="text-sm">
+          开机自启动
+        </Label>
+      </div>
+      <p className="pl-7 text-xs text-muted-foreground">
+        {isMacOS ? "登录电脑后静默运行，仅显示菜单栏图标。" : "登录电脑后自动打开 calendar。"}
+      </p>
+      {error && (
+        <p role="alert" className="pl-7 text-xs text-destructive">
+          {error}
+        </p>
       )}
     </div>
   )

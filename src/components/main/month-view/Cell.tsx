@@ -111,7 +111,7 @@ export function MonthDayCell({
 
           {totalHidden > 0 && (
             <div className="pointer-events-none text-xs text-muted-foreground px-0.5 truncate shrink-0">
-              +{totalHidden} more
+              +{totalHidden} 更多
             </div>
           )}
         </div>
@@ -124,7 +124,7 @@ export function MonthDayCell({
             })
           }}
         >
-          Create event
+          创建日程
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

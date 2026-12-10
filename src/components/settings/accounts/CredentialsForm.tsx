@@ -31,7 +31,7 @@ export const CredentialsForm = ({
     const missingRequired = step.fields.filter((f) => f.required).some((f) => !fieldValues[f.id])
 
     if (missingRequired) {
-      setError("Please fill in all required fields")
+      setError("请填写所有必填项")
       return
     }
 
@@ -42,7 +42,7 @@ export const CredentialsForm = ({
       )
       onClose()
     } catch (err) {
-      setError(getErrorMessage(err, "Failed to connect account"))
+      setError(getErrorMessage(err, "连接账户失败"))
     }
   }
 
@@ -76,7 +76,7 @@ export const CredentialsForm = ({
 
       <div className="flex justify-end">
         <Button type="submit" disabled={isConnecting} className="mt-3">
-          {isConnecting ? "Connecting..." : `Connect ${getProviderDisplayName(step.provider)}`}
+          {isConnecting ? "连接中…" : `连接 ${getProviderDisplayName(step.provider)}`}
         </Button>
       </div>
     </form>

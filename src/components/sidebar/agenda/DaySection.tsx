@@ -128,7 +128,7 @@ export const DaySection = forwardRef<
       <DateBar date={date} />
 
       <div className="flex flex-col gap-1 pb-2">
-        {!events.length && <div className="px-3 py-1 text-sm text-muted-foreground">No events</div>}
+        {!events.length && <div className="px-3 py-1 text-sm text-muted-foreground">暂无日程</div>}
 
         {allDayEvents.length > 0 && (
           <div className="px-3 py-1 flex flex-wrap gap-1">

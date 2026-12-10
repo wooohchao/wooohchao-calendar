@@ -47,7 +47,7 @@ export function ComposeEventButton() {
     <SidebarOverlay expanded={expanded}>
       {isMd && <Spacer grow={!expanded} />}
 
-      <ShortcutTooltip open={expanded ? false : undefined} text="Create new event" shortcut="c">
+      <ShortcutTooltip open={expanded ? false : undefined} text="新建日程" shortcut="c">
         <ButtonContainer expanded={expanded} ref={containerRef}>
           <ComposeEventInput onExit={exitDraft} />
           <PlusButtonOverlay show={!expanded} />

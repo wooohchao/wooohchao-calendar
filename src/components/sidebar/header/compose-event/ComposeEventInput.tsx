@@ -42,7 +42,7 @@ export const ComposeEventInput = ({ onExit }: { onExit: () => void }) => {
         data-compose-event-input
         ghost={false}
         value={showText ? displayText : ""}
-        placeholder={isDrafting ? "Meeting at 3pm" : ""}
+        placeholder={isDrafting ? "输入日程标题" : ""}
         readOnly={!isDrafting}
         tabIndex={isDrafting ? 0 : -1}
         onChange={(e) => setText(e.target.value)}
@@ -87,7 +87,7 @@ export const ComposeEventInput = ({ onExit }: { onExit: () => void }) => {
           variant="ghost"
           size="icon-xs"
           round
-          aria-label="Clear"
+          aria-label="清空"
           tabIndex={-1}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => {

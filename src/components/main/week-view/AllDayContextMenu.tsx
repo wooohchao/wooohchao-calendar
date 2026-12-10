@@ -17,7 +17,7 @@ export function AllDayContextMenu({ children, onCreateEvent }: AllDayContextMenu
         {children}
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuItem onClick={() => setTimeout(onCreateEvent)}>Create event</ContextMenuItem>
+        <ContextMenuItem onClick={() => setTimeout(onCreateEvent)}>创建日程</ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
   )

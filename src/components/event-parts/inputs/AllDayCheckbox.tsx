@@ -41,7 +41,7 @@ export const AllDayCheckbox = ({
           "text-sidebar-primary-foreground": checked,
         })}
       >
-        All-day
+        全天
       </Label>
     </div>
   )

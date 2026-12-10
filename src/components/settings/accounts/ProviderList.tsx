@@ -33,7 +33,7 @@ export const ProviderList = ({
         setProviders(orderAccountProviders(all.filter(providerRequiresAccount)))
       })
       .catch((error: unknown) => {
-        setError(getErrorMessage(error, "Failed to load providers"))
+        setError(getErrorMessage(error, "加载服务商失败"))
       })
   }, [])
 
@@ -47,7 +47,7 @@ export const ProviderList = ({
         onSetStep,
       })
     } catch (error) {
-      setError(getErrorMessage(error, "Failed to connect account"))
+      setError(getErrorMessage(error, "连接账户失败"))
     }
   }
 
@@ -56,7 +56,7 @@ export const ProviderList = ({
       {providers.map((name) => {
         const isCaldav = name === "caldav"
         const Icon = getProviderIcon(name)
-        const displayName = isCaldav ? "Other CalDAV server" : getProviderDisplayName(name)
+        const displayName = isCaldav ? "其他 CalDAV 服务器" : getProviderDisplayName(name)
 
         return (
           <Button

@@ -2,7 +2,6 @@ import type { ReactNode } from "react"
 import { Toaster } from "sonner"
 
 import { MassDeleteConfirmDialog } from "@/components/sync/MassDeleteConfirmDialog"
-import { UpdateChecker } from "@/components/update/UpdateChecker"
 
 import { AgendaFocusProvider } from "@/contexts/AgendaFocusContext"
 import { CalEventsProvider } from "@/contexts/CalEventsContext"
@@ -49,7 +48,6 @@ export function AppProviders({ preload, children }: AppProvidersProps) {
           </EventDragProvider>
         </RecurrenceEditProvider>
         <MassDeleteConfirmDialog />
-        <UpdateChecker />
         <Toaster richColors position="bottom-right" />
       </SyncProvider>
     </CalEventsProvider>

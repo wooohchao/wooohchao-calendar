@@ -3,6 +3,7 @@ import { RRule, RRuleSet } from "rrule"
 import { InputGroupAddon } from "@/components/ui/input-group"
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select"
 
+import { formatRecurrence } from "@/lib/recurrence-label"
 import { cn } from "@/lib/utils"
 
 import { RepeatIcon } from "@/icons/repeat"
@@ -10,23 +11,23 @@ import { RepeatIcon } from "@/icons/repeat"
 const INTERVALS = [
   {
     rrule: new RRule({ freq: RRule.DAILY }),
-    label: "Every day",
+    label: "每天",
   },
   {
     rrule: new RRule({ freq: RRule.WEEKLY }),
-    label: "Every week",
+    label: "每周",
   },
   {
     rrule: new RRule({ freq: RRule.WEEKLY, interval: 2 }),
-    label: "Every 2 weeks",
+    label: "每两周",
   },
   {
     rrule: new RRule({ freq: RRule.MONTHLY }),
-    label: "Every month",
+    label: "每月",
   },
   {
     rrule: new RRule({ freq: RRule.YEARLY }),
-    label: "Every year",
+    label: "每年",
   },
 ]
 
@@ -60,12 +61,12 @@ export const RepeatSelect = ({
           {value ? (
             <div className="overflow-hidden text-ellipsis">{getHumanInterval(value)}</div>
           ) : (
-            <span className="text-muted-foreground">Repeat</span>
+            <span className="text-muted-foreground">重复</span>
           )}
         </div>
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="none">No repeat</SelectItem>
+        <SelectItem value="none">不重复</SelectItem>
         {INTERVALS.map((i) => (
           <SelectItem key={i.rrule.toString()} value={i.rrule.toString()}>
             {i.label}
@@ -82,9 +83,9 @@ function getHumanInterval(recurrence: RRule | RRuleSet): string {
 
   if (recurrence instanceof RRuleSet) {
     const rrules = recurrence.rrules()
-    if (rrules.length > 0) return rrules[0].toText()
-    return "Custom recurrence"
+    if (rrules.length > 0) return formatRecurrence(rrules[0])
+    return "自定义重复"
   }
 
-  return recurrence.toText()
+  return formatRecurrence(recurrence)
 }

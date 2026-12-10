@@ -10,6 +10,8 @@ import {
   useState,
 } from "react"
 
+import { MonthBoundary } from "@/components/ui/month-boundary"
+
 import { useCalendarNavigation } from "@/contexts/CalendarStateContext"
 import { useEventDrag } from "@/contexts/EventDragContext"
 
@@ -20,10 +22,9 @@ import { useCreateSelectionColor } from "@/hooks/useCreateSelectionColor"
 import type { CalendarEvent } from "@/lib/cal-events"
 import { createDebugLogger, isDebugMode } from "@/lib/debug"
 import { epochDay } from "@/lib/event-time"
-import { cn } from "@/lib/utils"
+import { cn, isMacOS } from "@/lib/utils"
 
 import { MonthWeekRow } from "./Row"
-import { nativeWeekSnap, suppressSnapPointsForFrame, WeekSnapPoints } from "./WeekSnapPoints"
 import { useDragToCreateDays } from "./useDragToCreateDays"
 import { attachWeekSnapSession } from "./weekSnapSession"
 
@@ -72,7 +73,6 @@ export function MonthGrid({
   // pre-scroll frame (top of the grid) flash before it jumps to the active month.
   const [hasInitiallyScrolled, setHasInitiallyScrolled] = useState(false)
   const snapSessionRef = useRef<ReturnType<typeof attachWeekSnapSession> | null>(null)
-  const snapPointsRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const el = scrollRef.current
@@ -88,13 +88,6 @@ export function MonthGrid({
 
   const prevRef = useRef({ firstKey: weeks[0]?.[0]?.dateKey, count: weeks.length })
   const curFirstKey = weeks[0]?.[0]?.dateKey
-  const isPrepending =
-    curFirstKey !== prevRef.current.firstKey && weeks.length > prevRef.current.count
-  const nativeSnapRestorePendingRef = useRef(false)
-  const nativeSnapRestoreTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const nativeSnapRestoreCleanupRef = useRef<(() => void) | undefined>(undefined)
-  const [, setSnapRestoreVersion] = useState(0)
-
   const estimateSize = useCallback(() => rowHeight, [rowHeight])
   const getItemKey = useCallback((index: number) => weeks[index][0].dateKey, [weeks])
 
@@ -120,7 +113,6 @@ export function MonthGrid({
     if (!el || prevHeight === rowHeight || prevHeight === 0 || !hasInitiallyScrolled) return
 
     snapSessionRef.current?.pause()
-    suppressSnapPointsForFrame(snapPointsRef.current)
 
     const ratio = rowHeight / prevHeight
     const newScrollTop = Math.round(el.scrollTop * ratio)
@@ -134,10 +126,7 @@ export function MonthGrid({
   const anchorWeekIndexRef = useRef(anchorWeekIndex)
   anchorWeekIndexRef.current = anchorWeekIndex
 
-  // TanStack keeps the viewport in place when weeks are prepended. The remaining
-  // bookkeeping restores native snapping after the snap-free prepend commit and carries
-  // the Linux JS fling across the shifted coordinate space.
-
+  // TanStack preserves the viewport on prepend; carry the Linux snap session across it.
   useLayoutEffect(() => {
     const { firstKey: prevFirstKey, count: prevCount } = prevRef.current
 
@@ -149,36 +138,6 @@ export function MonthGrid({
     const delta = added * rowHeight
 
     snapSessionRef.current?.shift(delta)
-
-    // The prepend render removes native scroll snapping before the changed snap-point
-    // geometry is committed. Keep it off until WebKit declares scrolling finished: restoring
-    // it on the next frame can resume the fling toward its stale, pre-prepend snap target.
-    if (nativeWeekSnap) {
-      const el = scrollRef.current
-      nativeSnapRestorePendingRef.current = true
-      nativeSnapRestoreCleanupRef.current?.()
-      clearTimeout(nativeSnapRestoreTimerRef.current)
-
-      let restored = false
-      const restore = () => {
-        if (restored) return
-        restored = true
-        el?.removeEventListener("scrollend", restore)
-        clearTimeout(nativeSnapRestoreTimerRef.current)
-        nativeSnapRestoreTimerRef.current = undefined
-        nativeSnapRestoreCleanupRef.current = undefined
-        nativeSnapRestorePendingRef.current = false
-        setSnapRestoreVersion((version) => version + 1)
-        debugMonthScroll("native snap restored")
-      }
-
-      el?.addEventListener("scrollend", restore, { once: true })
-      nativeSnapRestoreTimerRef.current = setTimeout(restore, 300)
-      nativeSnapRestoreCleanupRef.current = () => {
-        restored = true
-        el?.removeEventListener("scrollend", restore)
-      }
-    }
 
     if (debugMonthScrollEnabled) {
       const el = scrollRef.current
@@ -211,27 +170,16 @@ export function MonthGrid({
   const hasInitialized = useRef(false)
   const ignoreScrollUntil = useRef(0)
 
-  useEffect(
-    () => () => {
-      nativeSnapRestoreCleanupRef.current?.()
-      clearTimeout(nativeSnapRestoreTimerRef.current)
-    },
-    [],
-  )
-
-  // Native CSS snapping on macOS; the JS fling session elsewhere (see WeekSnapPoints.tsx).
-  // Both autoscrollers move the container with per-frame scrollBy calls, which a mandatory
-  // snap would clamp back to the current row, so snapping is off while dragging.
-  const nativeSnapSuspended =
-    nativeWeekSnap && (isPrepending || nativeSnapRestorePendingRef.current)
-  const snapEnabled = hasInitiallyScrolled && !selection && !drag && !nativeSnapSuspended
+  // macOS keeps native scrolling, including momentum. CSS snapping adds a second
+  // animation after input ends; do not force week alignment or month-boundary stops.
+  const snapEnabled = hasInitiallyScrolled && !selection && !drag
   const getSnapState = useEffectEvent(() => ({
     enabled: snapEnabled && !isNavigating(),
     rowHeight,
   }))
   useEffect(() => {
     const el = scrollRef.current
-    if (!el || nativeWeekSnap) return
+    if (!el || isMacOS) return
     const session = attachWeekSnapSession(el, getSnapState)
     snapSessionRef.current = session
     return () => {
@@ -332,7 +280,6 @@ export function MonthGrid({
       style={{ overflowAnchor: "none" }}
       className={cn(
         "grow overflow-y-auto overflow-x-hidden relative",
-        nativeWeekSnap && snapEnabled && "motion-safe:snap-y motion-safe:snap-mandatory",
         !hasInitiallyScrolled && "invisible",
         selection && "select-none",
       )}
@@ -344,9 +291,6 @@ export function MonthGrid({
           position: "relative",
         }}
       >
-        {nativeWeekSnap && (
-          <WeekSnapPoints ref={snapPointsRef} weeks={weeks} rowHeight={rowHeight} />
-        )}
         {virtualizer.getVirtualItems().map((virtualRow) => {
           const weekDays = weeks[virtualRow.index]
           const createSelection = selection
@@ -385,6 +329,7 @@ export function MonthGrid({
                 createSelectionColor={createSelectionColor}
                 startCreateDrag={startCreateDrag}
               />
+              <MonthBoundary weekStart={weekDays[0].date} />
             </div>
           )
         })}

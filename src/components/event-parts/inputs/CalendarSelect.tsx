@@ -25,7 +25,7 @@ export const CalendarSelect = ({
   return (
     <Select value={calendar?.slug} onValueChange={onChange}>
       <SelectTrigger className={cn("w-full pl-0", readOnly && "pointer-events-none")}>
-        {calendar ? <CalendarItem calendar={calendar} /> : <span>Select Calendar</span>}
+        {calendar ? <CalendarItem calendar={calendar} /> : <span>选择日历</span>}
       </SelectTrigger>
 
       <SelectContent>

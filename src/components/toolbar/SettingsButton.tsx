@@ -36,7 +36,7 @@ export async function openSettingsWindow(options: { tab?: SettingsTab } = {}) {
 
   new WebviewWindow("settings", {
     url: `/?${params.toString()}`,
-    title: "Settings",
+    title: "设置",
     titleBarStyle: isMacOS ? "overlay" : undefined,
     width,
     height,
@@ -53,7 +53,7 @@ export async function openSettingsWindow(options: { tab?: SettingsTab } = {}) {
 
 export const SettingsButton = () => {
   return (
-    <ShortcutTooltip text="Settings" shortcut="mod+comma">
+    <ShortcutTooltip text="设置" shortcut="mod+comma">
       <Button tabIndex={-1} size="icon" variant="ghost" onClick={() => openSettingsWindow()}>
         <SettingsIcon className="size-4" />
       </Button>

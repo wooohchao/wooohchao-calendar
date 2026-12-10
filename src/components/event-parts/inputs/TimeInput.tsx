@@ -37,7 +37,13 @@ const nearestSlotKey = (hour: number, minute: number): string => {
  * In 12h mode an ambiguous hour with no am/pm yields both AM and PM.
  */
 function getTimeOptions(query: string, timeFormat: TimeFormat): TimeOfDay[] {
-  const q = query.trim().toLowerCase()
+  const q = query
+    .trim()
+    .toLowerCase()
+    .replace(
+      /^(上午|下午)\s*(.*)$/,
+      (_match, period: string, time: string) => `${time}${period === "上午" ? "am" : "pm"}`,
+    )
 
   if (!q) return ALL_SLOTS
 
@@ -179,7 +185,7 @@ export const TimeInput = ({
           })}
         </CommandGroup>
       ) : (
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty>没有找到结果。</CommandEmpty>
       )}
     </Combobox>
   )

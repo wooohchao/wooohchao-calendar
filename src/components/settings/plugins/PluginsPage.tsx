@@ -57,7 +57,7 @@ export function PluginsPage() {
       setListError(null)
     } catch (error) {
       if (request === listRequest.current)
-        setListError(getErrorMessage(error, "Failed to load installed plugins"))
+        setListError(getErrorMessage(error, "加载已安装插件失败"))
     }
   }, [])
 
@@ -68,7 +68,7 @@ export function PluginsPage() {
     } catch (error) {
       setCatalog((previous) => ({
         plugins: previous?.plugins ?? [],
-        error: getErrorMessage(error, "Failed to load plugin catalog"),
+        error: getErrorMessage(error, "加载插件目录失败"),
       }))
     } finally {
       setCatalogLoading(false)
@@ -102,7 +102,7 @@ export function PluginsPage() {
         }
       } catch (error) {
         if (!disposed) {
-          setInstallLinkError(getErrorMessage(error, "Failed to open plugin install link"))
+          setInstallLinkError(getErrorMessage(error, "打开插件安装链接失败"))
         }
       }
     }
@@ -117,7 +117,7 @@ export function PluginsPage() {
       })
       .catch((error: unknown) => {
         if (!disposed) {
-          setInstallLinkError(getErrorMessage(error, "Failed to watch plugin install links"))
+          setInstallLinkError(getErrorMessage(error, "监听插件安装链接失败"))
         }
       })
 
@@ -142,7 +142,7 @@ export function PluginsPage() {
     try {
       setReview(await api.plugins.inspect(repository.trim()))
     } catch (error) {
-      const message = getErrorMessage(error, "Failed to inspect plugin")
+      const message = getErrorMessage(error, "检查插件失败")
       if (fromInstallLink) setInstallLinkError(message)
       else setErrors((previous) => ({ ...previous, [key]: message }))
     } finally {
@@ -160,7 +160,7 @@ export function PluginsPage() {
     } catch (error) {
       setErrors((previous) => ({
         ...previous,
-        [id]: getErrorMessage(error, "Failed to uninstall plugin"),
+        [id]: getErrorMessage(error, "卸载插件失败"),
       }))
     } finally {
       finishBusy()
@@ -200,8 +200,8 @@ export function PluginsPage() {
     <SettingsContent className="w-full min-w-0 mt-3">
       <Input
         ghost={false}
-        aria-label="Search plugins"
-        placeholder="Search plugins…"
+        aria-label="搜索插件"
+        placeholder="搜索插件…"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
@@ -210,7 +210,7 @@ export function PluginsPage() {
           <div className="flex items-center gap-2">
             <ErrorMessage message={listError} />
             <Button variant="ghost" onClick={() => void refreshInstalled()}>
-              Retry
+              重试
             </Button>
           </div>
         )}
@@ -222,19 +222,19 @@ export function PluginsPage() {
           <div className="flex items-center gap-2">
             <ErrorMessage message={catalog.error} />
             <Button variant="ghost" disabled={catalogLoading} onClick={() => void refreshCatalog()}>
-              Retry
+              重试
               {catalogLoading && <OrbitRing className="size-3.5 shrink-0" />}
             </Button>
           </div>
         )}
         {!installed && !listError && (
           <p className="text-sm text-muted-foreground" role="status">
-            Loading plugins…
+            加载插件中…
           </p>
         )}
         {installed && catalog && !catalog.error && visiblePlugins.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            {search ? "No plugins match your search." : "No plugins listed yet."}
+            {search ? "没有匹配的插件。" : "暂无插件。"}
           </p>
         )}
         {visiblePlugins.map((plugin) => (
@@ -249,7 +249,7 @@ export function PluginsPage() {
               <p className="text-sm text-muted-foreground">{plugin.description}</p>
             )}
             {plugin.installed?.repo === null && (
-              <p className="text-xs text-muted-foreground">Installed locally</p>
+              <p className="text-xs text-muted-foreground">已在本机安装</p>
             )}
             <ErrorMessage
               message={
@@ -316,7 +316,7 @@ function PluginActions({
         disabled={disabled}
         onClick={() => void onInspect(repository, repository)}
       >
-        {busy === repository ? "Checking…" : "Review install"}
+        {busy === repository ? "检查中…" : "查看安装信息"}
       </Button>
     )
   }
@@ -329,7 +329,7 @@ function PluginActions({
           disabled={disabled}
           onClick={() => void onInspect(repository, installed.id)}
         >
-          Update to {installed.update_version}
+          更新至 {installed.update_version}
         </Button>
       )}
       {!installed?.update_version && installed?.error && repository && (
@@ -338,7 +338,7 @@ function PluginActions({
           disabled={disabled}
           onClick={() => void onInspect(repository, installed.id)}
         >
-          Reinstall
+          重新安装
         </Button>
       )}
       {installed && (
@@ -348,7 +348,7 @@ function PluginActions({
           disabled={disabled}
           onClick={() => void onUninstall(installed.id)}
         >
-          {busy === installed.id ? "Working…" : "Uninstall"}
+          {busy === installed.id ? "处理中…" : "卸载"}
         </Button>
       )}
     </div>
@@ -392,7 +392,7 @@ function PluginPreview({ url, name }: { url: string | null; name: string }) {
       {url && !failed ? (
         <img
           src={url}
-          alt={`${name} preview`}
+          alt={`${name} 预览`}
           width={160}
           height={90}
           loading="lazy"
@@ -401,7 +401,7 @@ function PluginPreview({ url, name }: { url: string | null; name: string }) {
           onError={() => setFailed(true)}
         />
       ) : (
-        <span className="px-2 text-center text-xs text-muted-foreground">No preview available</span>
+        <span className="px-2 text-center text-xs text-muted-foreground">暂无预览</span>
       )}
     </div>
   )

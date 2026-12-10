@@ -19,7 +19,7 @@ export const NotesInput = ({
       )}
     >
       <InputGroupTextarea
-        placeholder="Notes"
+        placeholder="备注"
         value={value ?? ""}
         readOnly={readOnly}
         className="px-2"

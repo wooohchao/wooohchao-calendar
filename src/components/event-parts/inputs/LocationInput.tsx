@@ -23,7 +23,7 @@ export const LocationInput = ({
         <PushpinIcon />
       </InputGroupAddon>
       <InputGroupTextarea
-        placeholder="Location"
+        placeholder="地点"
         value={value ?? ""}
         readOnly={readOnly}
         className={"hover:border-transparent! focus:bg-transparent! pl-2"}

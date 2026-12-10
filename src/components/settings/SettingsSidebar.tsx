@@ -25,12 +25,12 @@ interface NavItem {
 }
 
 export const NAV_ITEMS = [
-  { tab: "general" as const, label: "General", icon: SettingsIcon, page: GeneralPage },
-  { tab: "accounts" as const, label: "Accounts", icon: UserIcon, page: AccountsPage },
-  { tab: "calendars" as const, label: "Calendars", icon: CalendarIcon, page: CalendarsPage },
-  { tab: "reminders" as const, label: "Reminders", icon: BellIcon, page: RemindersPage },
-  { tab: "themes" as const, label: "Themes", icon: PaletteIcon, page: ThemesPage },
-  { tab: "plugins" as const, label: "Plugins", icon: PluginIcon, page: PluginsPage },
+  { tab: "general" as const, label: "通用", icon: SettingsIcon, page: GeneralPage },
+  { tab: "accounts" as const, label: "账户", icon: UserIcon, page: AccountsPage },
+  { tab: "calendars" as const, label: "日历", icon: CalendarIcon, page: CalendarsPage },
+  { tab: "reminders" as const, label: "提醒", icon: BellIcon, page: RemindersPage },
+  { tab: "themes" as const, label: "主题", icon: PaletteIcon, page: ThemesPage },
+  { tab: "plugins" as const, label: "插件", icon: PluginIcon, page: PluginsPage },
 ] satisfies NavItem[]
 
 export type SettingsTab = (typeof NAV_ITEMS)[number]["tab"]

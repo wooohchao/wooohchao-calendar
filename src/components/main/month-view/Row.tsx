@@ -19,28 +19,6 @@ import { TopLeftDate } from "./TopLeftDate"
 import { LANE_GAP, LANE_HEIGHT } from "./lane-geometry"
 
 const MAX_ALL_DAY_LANES = 3
-const MONTH_BOUNDARY_COLOR = "color-mix(in srgb, var(--foreground) 28%, var(--background))"
-
-function MonthBoundary({ col, showHorizontal = true }: { col: number; showHorizontal?: boolean }) {
-  if (col < 0 || (col === 0 && !showHorizontal)) return null
-
-  if (col === 0) {
-    return (
-      <div
-        className="pointer-events-none absolute -top-px left-0 right-0 z-20 h-[3px]"
-        style={{ backgroundColor: MONTH_BOUNDARY_COLOR }}
-      />
-    )
-  }
-
-  return (
-    <div
-      className="pointer-events-none absolute top-0 bottom-0 z-20 w-0.5 -translate-x-px"
-      style={{ left: `${(col / 7) * 100}%`, backgroundColor: MONTH_BOUNDARY_COLOR }}
-    />
-  )
-}
-
 export const MonthWeekRow = memo(function MonthWeekRow({
   weekDays,
   layout,
@@ -89,7 +67,6 @@ export const MonthWeekRow = memo(function MonthWeekRow({
     packedCreateSelection && packedCreateSelection.lane < MAX_ALL_DAY_LANES
       ? packedCreateSelection
       : null
-  const monthStartCol = weekDays.findIndex((day) => day.date.day === 1)
 
   // Per-column reserved lanes: a day only leaves space for all-day bars that actually span it
   const reservedLanes: number[] = Array(7).fill(0)
@@ -108,18 +85,17 @@ export const MonthWeekRow = memo(function MonthWeekRow({
           <TopLeftDate
             key={day.dateKey}
             day={day}
+            weekNumber={
+              showWeekNumbers && day === weekDays[0]
+                ? isoWeekNumber(day.date, firstDayOfWeek)
+                : undefined
+            }
             isActive={day.dateKey === activeDateKey}
             dimmed={dimmed}
             onClick={() => onDayClick(day.date)}
             startCreateDrag={startCreateDrag}
           />
         ))}
-        {showWeekNumbers && weekDays[0] && (
-          <span className="pointer-events-none absolute left-1 top-1 z-10 text-[10px] leading-[18px] text-muted-foreground numerical select-none">
-            {isoWeekNumber(weekDays[0].date, firstDayOfWeek)}
-          </span>
-        )}
-        <MonthBoundary col={monthStartCol} />
       </div>
 
       <div className="grid grid-cols-7 grow min-h-0 relative">
@@ -177,7 +153,6 @@ export const MonthWeekRow = memo(function MonthWeekRow({
             />
           )
         })}
-        <MonthBoundary col={monthStartCol} showHorizontal={false} />
       </div>
     </>
   )

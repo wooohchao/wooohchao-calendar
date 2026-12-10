@@ -78,7 +78,7 @@ function ConferenceLink({ url, label }: { url: string; label: string }) {
     <div className="flex flex-col gap-1 px-3 py-1">
       <Button className="w-full cursor-pointer" onClick={() => openUrl(url)}>
         <VideoIcon />
-        Join {label}
+        加入会议 {label}
       </Button>
       <span className="text-xs text-muted-foreground truncate px-1">{url}</span>
     </div>
@@ -127,7 +127,7 @@ function ConferenceRequestButton({
       <InputGroupAddon>
         <VideoIcon />
       </InputGroupAddon>
-      Add {conferenceLabel[provider]}
+      添加 {conferenceLabel[provider]}
     </Button>
   )
 }

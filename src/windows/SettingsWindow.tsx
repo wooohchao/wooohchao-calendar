@@ -53,7 +53,7 @@ export function SettingsWindow() {
         })}
       />
 
-      <ShortcutTooltip text="Close" shortcut="escape">
+      <ShortcutTooltip text="关闭" shortcut="escape">
         <button
           onClick={() =>
             getCurrentWindow()
@@ -64,7 +64,7 @@ export function SettingsWindow() {
             "absolute top-[3px] right-2 z-50 rounded-sm p-1 text-muted-foreground opacity-70 transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring",
             { hidden: isMacOS },
           )}
-          aria-label="Close"
+          aria-label="关闭"
         >
           <CloseIcon className="size-4" />
         </button>

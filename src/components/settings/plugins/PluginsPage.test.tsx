@@ -85,7 +85,7 @@ async function click(label: string) {
 }
 
 async function searchFor(query: string) {
-  const input = document.querySelector<HTMLInputElement>('[aria-label="Search plugins"]')!
+  const input = document.querySelector<HTMLInputElement>('[aria-label="搜索插件"]')!
   await act(async () => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, query)
     input.dispatchEvent(new Event("input", { bubbles: true }))
@@ -94,18 +94,18 @@ async function searchFor(query: string) {
 
 it("reviews a catalog plugin, installs it, and refreshes the list without selecting a theme", async () => {
   await render()
-  await click("Review install")
+  await click("查看安装信息")
   expect(api.plugins.inspect).toHaveBeenCalledWith("alice/dusk")
   expect(api.plugins.install).not.toHaveBeenCalled()
   const dialog = document.querySelector('[role="dialog"]')!
   expect(dialog.textContent).toContain("Dusk Dark")
-  expect(dialog.textContent).toContain("Compatible")
-  expect(dialog.textContent).toContain("unreviewed community packages")
+  expect(dialog.textContent).toContain("兼容")
+  expect(dialog.textContent).toContain("未经审核的社区插件")
   vi.mocked(api.plugins.list).mockResolvedValue({
     plugins: [{ ...installed, version: plugin.version, update_version: null }],
     errors: [],
   })
-  await click("Install")
+  await click("安装")
   expect(api.plugins.install).toHaveBeenCalledWith("alice/dusk")
   expect(document.querySelector('[role="dialog"]')).toBeNull()
   expect(document.body.textContent).toContain("1.10.0")
@@ -129,19 +129,19 @@ it("does nothing when there is no pending deep-link install", async () => {
 it("blocks incompatible installs and lets the user cancel", async () => {
   vi.mocked(api.plugins.inspect).mockResolvedValue({ ...plugin, compatible: false })
   await render()
-  await click("Review install")
-  expect(button("Install").disabled).toBe(true)
-  expect(document.querySelector('[role="dialog"]')!.textContent).toContain("Not compatible")
-  await click("Cancel")
+  await click("查看安装信息")
+  expect(button("安装").disabled).toBe(true)
+  expect(document.querySelector('[role="dialog"]')!.textContent).toContain("不兼容")
+  await click("取消")
   expect(api.plugins.install).not.toHaveBeenCalled()
 })
 
 it("keeps a failed update review open, then updates and uninstalls without changing selection", async () => {
   vi.mocked(api.plugins.list).mockResolvedValue({ plugins: [installed], errors: [] })
   await render()
-  await click("Update to 1.10.0")
+  await click("更新至 1.10.0")
   vi.mocked(api.plugins.install).mockRejectedValueOnce(new Error("GitHub rate limit exceeded"))
-  await click("Update")
+  await click("更新")
   expect(document.querySelector('[role="dialog"]')!.textContent).toContain(
     "GitHub rate limit exceeded",
   )
@@ -149,15 +149,15 @@ it("keeps a failed update review open, then updates and uninstalls without chang
     plugins: [{ ...installed, version: plugin.version, update_version: null }],
     errors: [],
   })
-  await click("Update")
-  expect(document.body.textContent).not.toContain("Update to")
+  await click("更新")
+  expect(document.body.textContent).not.toContain("更新至")
   vi.mocked(api.plugins.uninstall).mockRejectedValueOnce(new Error("Cannot write plugins.toml"))
-  await click("Uninstall")
+  await click("卸载")
   expect(document.body.textContent).toContain("Cannot write plugins.toml")
   vi.mocked(api.plugins.list).mockResolvedValue({ plugins: [], errors: [] })
-  await click("Uninstall")
+  await click("卸载")
   expect(api.plugins.uninstall).toHaveBeenCalledWith(plugin.id)
-  expect(document.body.textContent).toContain("Review install")
+  expect(document.body.textContent).toContain("查看安装信息")
   expect(api.themes.setConfigured).not.toHaveBeenCalled()
 })
 
@@ -184,7 +184,7 @@ it("shows installed plugins first and filters the unified list", async () => {
   expect(document.body.textContent).toContain("Dawn")
   expect(document.body.textContent).not.toContain("Dusk")
   await searchFor("missing")
-  expect(document.body.textContent).toContain("No plugins match your search.")
+  expect(document.body.textContent).toContain("没有匹配的插件。")
 })
 
 it("retries the catalog when it is unavailable", async () => {
@@ -192,6 +192,6 @@ it("retries the catalog when it is unavailable", async () => {
   await render()
   expect(document.body.textContent).toContain("Catalog unavailable")
   vi.mocked(api.plugins.catalog).mockResolvedValue({ plugins: [plugin], error: null })
-  await click("Retry")
+  await click("重试")
   expect(document.body.textContent).toContain("A quiet theme")
 })

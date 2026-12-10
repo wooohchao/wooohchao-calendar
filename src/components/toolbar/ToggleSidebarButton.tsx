@@ -11,9 +11,9 @@ export function ToggleSidebarButton() {
   if (!collapsed) return null
 
   return (
-    <ShortcutTooltip text="Show sidebar" shortcut="ctrl+b">
+    <ShortcutTooltip text="显示侧边栏" shortcut="ctrl+b">
       <Button
-        aria-label="Show sidebar"
+        aria-label="显示侧边栏"
         tabIndex={-1}
         size="icon"
         variant="ghost"

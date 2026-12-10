@@ -29,7 +29,7 @@ const NotificationsSection = () => {
           onCheckedChange={(checked) => void setNotificationsEnabled(checked === true)}
         />
         <Label htmlFor={id} className="text-sm">
-          Enable notifications
+          启用通知
         </Label>
       </div>
     </div>
@@ -41,12 +41,12 @@ const DefaultRemindersSection = () => {
 
   return (
     <div className="flex flex-col gap-2 w-[300px]">
-      <label className="text-sm">Default reminders</label>
+      <label className="text-sm">默认提醒</label>
       <ReminderSelect
         reminders={defaultReminders}
         onSelect={(mins) => setDefaultReminders([...defaultReminders, mins])}
         onRemove={(mins) => setDefaultReminders(defaultReminders.filter((m) => m !== mins))}
-        placeholder="Add reminder"
+        placeholder="添加提醒"
         ghost={false}
         withInputGroupAddon={false}
         addon={null}

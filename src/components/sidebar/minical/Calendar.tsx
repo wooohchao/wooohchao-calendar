@@ -1,4 +1,4 @@
-import { ComponentProps, createContext, memo, useContext, useEffect, useRef } from "react"
+import { ComponentProps, createContext, memo, useContext, useEffect, useMemo, useRef } from "react"
 import {
   Day,
   DayButton,
@@ -11,12 +11,16 @@ import {
   Week,
   Weekday,
 } from "react-day-picker"
+import { zhCN } from "react-day-picker/locale"
 
 import { Button, buttonVariants } from "@/components/ui/button"
+import { HolidayLabel } from "@/components/ui/holiday-label"
+import { LunarLabel } from "@/components/ui/lunar-label"
 
 import { useSettings } from "@/contexts/SettingsContext"
 
 import { useViewerTzid } from "@/hooks/useViewerTzid"
+import { chineseCalendarLabels } from "@/lib/calendar-locale"
 import { formatDateKey, isoWeekNumber, today } from "@/lib/event-time"
 import { jsDateToPlainDate, plainDateToJsDate } from "@/lib/event-time/js-date"
 import { cn } from "@/lib/utils"
@@ -32,7 +36,7 @@ export const EventDotsProvider = EventDotsContext.Provider
 // Map weekday abbreviations to day numbers (0=Sunday, 1=Monday, etc.)
 // Adjust based on your formatWeekdayName formatter
 // Weekday short names indexed by day number (0=Sun … 6=Sat)
-const WEEKDAY_SHORT = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] as const
+const WEEKDAY_SHORT = ["日", "一", "二", "三", "四", "五", "六"] as const
 
 function Calendar({
   className,
@@ -56,6 +60,8 @@ function Calendar({
 
   return (
     <DayPicker
+      locale={zhCN}
+      labels={chineseCalendarLabels}
       showOutsideDays={showOutsideDays}
       fixedWeeks
       today={plainDateToJsDate(today())}
@@ -69,7 +75,7 @@ function Calendar({
       showWeekNumber={showWeekNumber}
       captionLayout={captionLayout}
       formatters={{
-        formatMonthDropdown: (date) => date.toLocaleString("default", { month: "short" }),
+        formatMonthDropdown: (date) => date.toLocaleString("zh-CN", { month: "short" }),
         formatWeekdayName: (date) => WEEKDAY_SHORT[date.getDay()],
         ...formatters,
       }}
@@ -163,7 +169,7 @@ function Calendar({
         MonthCaption: ({ className, ...captionProps }) => {
           return (
             <MonthCaption {...captionProps} className="text-2xl font-bold pl-4">
-              {captionProps.calendarMonth.date.toLocaleString("default", {
+              {captionProps.calendarMonth.date.toLocaleString("zh-CN", {
                 month: "long",
                 year: "numeric",
               })}
@@ -265,7 +271,8 @@ const CalendarDayButton = memo(function CalendarDayButton({
     if (modifiers.focused) ref.current?.focus()
   }, [modifiers.focused])
 
-  const dateKey = formatDateKey(jsDateToPlainDate(day.date))
+  const date = useMemo(() => jsDateToPlainDate(day.date), [day.date])
+  const dateKey = formatDateKey(date)
   const dotColors = eventDotsByDate.get(dateKey)
 
   return (
@@ -285,16 +292,17 @@ const CalendarDayButton = memo(function CalendarDayButton({
       data-range-middle={modifiers.range_middle}
       data-today={modifiers.today}
       className={cn(
-        "data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground flex w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70 p-2 size-[38px] rounded-circle! text-sm",
+        "relative data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground flex w-full min-w-(--cell-size) flex-col gap-0.5 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md p-0 size-[38px] rounded-circle! text-sm",
         defaultClassNames.day,
-        "data-[selected-single=true]:bg-accent! data-[selected-single=true]:font-bold! data-[selected-single=true]:text-lg!", // selected day
+        "data-[selected-single=true]:bg-accent! data-[selected-single=true]:font-bold!", // selected day
         "data-[today=true]:text-today data-[today=true]:data-[selected-single=true]:bg-today! data-[today=true]:data-[selected-single=true]:text-primary-foreground", // today
         className,
       )}
       {...props}
-      tabIndex={-1}
     >
       {children}
+      <LunarLabel date={date} />
+      <HolidayLabel dateKey={dateKey} compact />
       {dotColors && dotColors.length > 0 && (
         <div className="absolute bottom-1 left-1/2 -translate-x-1/2 flex gap-[3px]">
           {dotColors.map((color, i) => (

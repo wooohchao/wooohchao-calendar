@@ -76,7 +76,7 @@ export const BoardCard = memo(function BoardCard({
           )}
 
           {event.start.kind === "date" && (
-            <div className="text-xs text-muted-foreground h-4">All day</div>
+            <div className="text-xs text-muted-foreground h-4">全天</div>
           )}
 
           {event.location && (

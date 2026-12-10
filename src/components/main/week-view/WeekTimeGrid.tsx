@@ -3,6 +3,7 @@ import { RefObject, useLayoutEffect, useRef, useState } from "react"
 
 import { WeekAllDayBar } from "@/components/events-blocks/week-view/AllDayEventBlock"
 import { WeekTimedEvent } from "@/components/events-blocks/week-view/TimedEventBlock"
+import { HolidayLabel } from "@/components/ui/holiday-label"
 
 import { useCalendarNavigation, useCalendars } from "@/contexts/CalendarStateContext"
 import { useSettings } from "@/contexts/SettingsContext"
@@ -388,6 +389,7 @@ const DayHeaders = ({
       data-drop-zone="all-day"
       onClick={() => onDayClick(day.date)}
     >
+      <HolidayLabel dateKey={day.dateKey} />
       <span className="text-[11px] text-muted-foreground uppercase">
         {formatWeekday(day.date, "short")}
       </span>

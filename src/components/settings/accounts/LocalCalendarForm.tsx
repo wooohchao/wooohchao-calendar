@@ -34,7 +34,7 @@ export const LocalCalendarForm = ({ onClose }: { onClose: () => void }) => {
 
     const trimmed = name.trim()
     if (!trimmed) {
-      setError("Please enter a calendar name")
+      setError("请输入日历名称")
       return
     }
 
@@ -45,7 +45,7 @@ export const LocalCalendarForm = ({ onClose }: { onClose: () => void }) => {
       onClose()
     } catch (err) {
       logger.error("Failed to create local calendar:", err)
-      setError(getErrorMessage(err, "Failed to create calendar"))
+      setError(getErrorMessage(err, "创建日历失败"))
     } finally {
       setIsCreating(false)
     }
@@ -56,7 +56,7 @@ export const LocalCalendarForm = ({ onClose }: { onClose: () => void }) => {
       <Input
         ghost={false}
         type="text"
-        placeholder="Calendar name"
+        placeholder="日历名称"
         autoFocus
         value={name}
         onChange={(e) => setName(e.target.value)}
@@ -69,7 +69,7 @@ export const LocalCalendarForm = ({ onClose }: { onClose: () => void }) => {
             <button
               key={swatch}
               type="button"
-              aria-label={`Color ${swatch}`}
+              aria-label={`颜色 ${swatch}`}
               aria-pressed={selected}
               onClick={() => setColor(swatch)}
               className={cn(
@@ -87,7 +87,7 @@ export const LocalCalendarForm = ({ onClose }: { onClose: () => void }) => {
 
       <div className="flex justify-end">
         <Button type="submit" disabled={isCreating || !name.trim()}>
-          {isCreating ? "Creating..." : "Create calendar"}
+          {isCreating ? "创建中…" : "创建日历"}
         </Button>
       </div>
     </form>

@@ -66,9 +66,9 @@ export function GroupsColumn({
   }
 
   return (
-    <SettingsContent className="w-[220px] border-r border-r-divider gap-2 py-[15px] grow-0 px-2">
-      <div className="flex justify-between items-center w-full">
-        <span className="text-sm text-muted-foreground pl-1 heading">Groups</span>
+    <SettingsContent className="w-[220px] shrink-0 border-r border-r-divider gap-2 grow-0">
+      <div className="flex h-7 shrink-0 justify-between items-center w-full">
+        <span className="text-sm text-muted-foreground px-2 heading">分组</span>
 
         <Button size="icon-sm" variant="ghost" onClick={() => setModalState({ mode: "create" })}>
           <PlusIcon className="size-4" />
@@ -111,7 +111,7 @@ export function GroupsColumn({
         <GroupModal
           groups={groups}
           initialName={modalState.mode === "edit" ? modalState.group : ""}
-          title={modalState.mode === "edit" ? "Edit group" : "New group"}
+          title={modalState.mode === "edit" ? "编辑分组" : "新建分组"}
           onClose={() => setModalState(null)}
           onSubmit={(name) =>
             modalState.mode === "edit" ? renameGroup(modalState.group, name) : createGroup(name)
@@ -170,7 +170,7 @@ function GroupModal({
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>Choose a unique name for this calendar group.</DialogDescription>
+            <DialogDescription>为此日历分组选择一个不重复的名称。</DialogDescription>
           </DialogHeader>
 
           <div className="flex flex-col gap-2">
@@ -178,7 +178,7 @@ function GroupModal({
               autoFocus
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Group name"
+              placeholder="分组名称"
               aria-invalid={!!error}
             />
             {error && <p className="text-sm text-destructive">{error}</p>}
@@ -186,10 +186,10 @@ function GroupModal({
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={onClose} disabled={isSaving}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" disabled={!!error || isSaving}>
-              Save
+              保存
             </Button>
           </DialogFooter>
         </form>
@@ -199,14 +199,14 @@ function GroupModal({
 }
 
 function getGroupNameError(name: string, normalizedName: string, existingNames: string[]) {
-  if (!name) return "Enter a group name."
-  if (normalizedName === DEFAULT_GROUP) return "Default is reserved."
-  if (existingNames.includes(normalizedName)) return "A group with this name already exists."
+  if (!name) return "请输入分组名称。"
+  if (normalizedName === DEFAULT_GROUP) return "default 是保留名称。"
+  if (existingNames.includes(normalizedName)) return "已存在同名分组。"
   return null
 }
 
 function formatGroupName(group: string) {
-  if (group === DEFAULT_GROUP) return "Default"
+  if (group === DEFAULT_GROUP) return "默认"
   return group
 }
 
@@ -224,9 +224,9 @@ const MoreMenu = ({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => vo
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem onClick={onEdit}>Edit</DropdownMenuItem>
+        <DropdownMenuItem onClick={onEdit}>编辑</DropdownMenuItem>
         <DropdownMenuItem variant="destructive" onClick={onDelete}>
-          Delete
+          删除
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

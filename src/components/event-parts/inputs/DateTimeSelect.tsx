@@ -119,7 +119,7 @@ export const DateTimeSelect = ({
               className="px-2 font-normal text-muted-foreground bodytext!"
               onClick={() => setTimeZoneRequested(true)}
             >
-              Add timezone
+              添加时区
             </Button>
           )
         }
@@ -156,9 +156,9 @@ const ZoneSwitchButton = ({
 }) => {
   const label = locked
     ? readOnly
-      ? "Show in event's time zone"
-      : "Switch to event's time zone to edit"
-    : "Show in your time zone"
+      ? "使用日程时区显示"
+      : "切换到日程时区以编辑"
+    : "使用本地时区显示"
 
   return (
     <Tooltip>

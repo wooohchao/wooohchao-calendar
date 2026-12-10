@@ -51,9 +51,9 @@ describe("renCal errors", () => {
     [{ kind: "event_not_found", message: "Event no longer exists" }, "Event no longer exists"],
     ["Calendar is read-only", "Calendar is read-only"],
     [new Error("Connection failed"), "Connection failed"],
-    [{ unexpected: true }, "Failed to save event"],
-    [null, "Failed to save event"],
-    ["  ", "Failed to save event"],
+    [{ unexpected: true }, "保存日程失败"],
+    [null, "保存日程失败"],
+    ["  ", "保存日程失败"],
   ])("renders a readable save failure and rolls back for %j", async (failure, message) => {
     mockIPC(() => Promise.reject(failure))
     vi.spyOn(console, "error").mockImplementation(() => {})
@@ -90,7 +90,7 @@ describe("renCal errors", () => {
     )
     expect(events).toEqual([original])
     expect(requestSync).not.toHaveBeenCalled()
-    expect(toast.error).toHaveBeenCalledExactlyOnceWith("Failed to save event", {
+    expect(toast.error).toHaveBeenCalledExactlyOnceWith("保存日程失败", {
       description: message,
     })
   })

@@ -118,8 +118,8 @@ export function SearchPalette({
         }}
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Search events</DialogTitle>
-          <DialogDescription>Search visible calendars for an event</DialogDescription>
+          <DialogTitle>搜索日程</DialogTitle>
+          <DialogDescription>在可见日历中搜索日程</DialogDescription>
         </DialogHeader>
 
         <Command
@@ -127,7 +127,7 @@ export function SearchPalette({
           className="[&_[data-slot=command-input-wrapper]]:h-12 [&_[data-slot=command-input-wrapper]>svg]:size-5 [&_[data-slot=command-input]]:h-12 [&_[data-slot=command-input]]:text-base"
         >
           <CommandInput
-            placeholder="Search your events..."
+            placeholder="搜索日程…"
             value={query}
             onValueChange={handleQueryChange}
             wrapperClassName={query.length < 2 || isLoading ? "border-b-0" : undefined}
@@ -135,7 +135,7 @@ export function SearchPalette({
               isLoading ? (
                 <span
                   role="status"
-                  aria-label="Searching events"
+                  aria-label="搜索日程中"
                   className="border-muted-foreground size-3.5 shrink-0 animate-spin rounded-full border-2 border-r-transparent"
                 />
               ) : null
@@ -144,7 +144,7 @@ export function SearchPalette({
 
           {query.length >= 2 && (
             <CommandList className="max-h-[400px]">
-              {!isLoading && results.length === 0 && <CommandEmpty>No events found.</CommandEmpty>}
+              {!isLoading && results.length === 0 && <CommandEmpty>没有找到日程。</CommandEmpty>}
               {results.map((event) => (
                 <CommandItem
                   key={eventKey(event)}

@@ -228,8 +228,8 @@ export function EventDraftProvider({ children }: { children: ReactNode }) {
       })
     } catch (err) {
       setCalendarEvents((prev) => rollbackOptimisticCreate(prev, optimisticEvent))
-      const message = getErrorMessage(err, "Failed to create event")
-      toast.error("Failed to create event", { description: message })
+      const message = getErrorMessage(err, "创建日程失败")
+      toast.error("创建日程失败", { description: message })
       console.error("create_event failed:", err)
       return
     }

@@ -33,7 +33,7 @@ export function AddAccountModal({
         {step.kind === "select-provider" && (
           <>
             <DialogHeader>
-              <DialogTitle>Connect calendar</DialogTitle>
+              <DialogTitle>连接日历</DialogTitle>
             </DialogHeader>
 
             <ProviderList onClose={onClose} onSetStep={setStep} />
@@ -41,7 +41,7 @@ export function AddAccountModal({
             {showLocalOnlyOption && (
               <div className="w-60 flex flex-col -mt-3">
                 <Button variant="ghost" onClick={() => setStep({ kind: "local-calendar" })}>
-                  Local-only calendar
+                  本地日历
                 </Button>
               </div>
             )}
@@ -51,7 +51,7 @@ export function AddAccountModal({
         {step.kind === "setup" && (
           <>
             <DialogHeader>
-              <DialogTitle>Connect {getProviderDisplayName(step.provider)}</DialogTitle>
+              <DialogTitle>连接 {getProviderDisplayName(step.provider)}</DialogTitle>
               <DialogDescription>{step.instructions}</DialogDescription>
             </DialogHeader>
 
@@ -60,7 +60,7 @@ export function AddAccountModal({
                 setStep({ kind: "credentials", provider: step.provider, fields: step.fields })
               }
             >
-              Continue
+              继续
             </Button>
           </>
         )}
@@ -68,7 +68,7 @@ export function AddAccountModal({
         {step.kind === "credentials" && (
           <>
             <DialogHeader>
-              <DialogTitle>Connect {getProviderDisplayName(step.provider)}</DialogTitle>
+              <DialogTitle>连接 {getProviderDisplayName(step.provider)}</DialogTitle>
             </DialogHeader>
 
             <CredentialsForm step={step} onClose={onClose} />
@@ -78,10 +78,9 @@ export function AddAccountModal({
         {step.kind === "local-calendar" && (
           <>
             <DialogHeader>
-              <DialogTitle className="text-center">New local-only calendar</DialogTitle>
+              <DialogTitle className="text-center">新建本地日历</DialogTitle>
               <DialogDescription className="mt-2">
-                This calendar will live on your computer only, and never be connected to the
-                internet.
+                此日历仅保存在本机，不会同步到网络。
               </DialogDescription>
             </DialogHeader>
 

@@ -11,8 +11,8 @@ import {
 export function RecurrenceConfirmDialog({
   isOpen,
   canApplyToFuture = true,
-  title = "Edit recurring event",
-  description = "This event is part of a recurring series.",
+  title = "编辑重复日程",
+  description = "此日程属于重复日程。",
   onClose,
   onApplyToAll,
   onApplyToFuture,
@@ -36,14 +36,14 @@ export function RecurrenceConfirmDialog({
         </DialogHeader>
         <DialogFooter className="flex gap-2">
           <Button variant="secondary" onClick={onApplyToThis}>
-            Only this event
+            仅此日程
           </Button>
           {canApplyToFuture && (
             <Button variant="secondary" onClick={onApplyToFuture}>
-              This and future events
+              此日程及后续日程
             </Button>
           )}
-          <Button onClick={onApplyToAll}>All events</Button>
+          <Button onClick={onApplyToAll}>所有日程</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

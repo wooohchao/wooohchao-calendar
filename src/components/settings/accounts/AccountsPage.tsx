@@ -49,7 +49,7 @@ export function AccountsPage() {
       onClose: () => setReconnectStep(null),
       onSetStep: setReconnectStep,
     }).catch((error: unknown) => {
-      setReconnectError(getErrorMessage(error, "Failed to reconnect account"))
+      setReconnectError(getErrorMessage(error, "重新连接账户失败"))
       console.error("Failed to start provider reconnection", error)
     })
   }
@@ -69,9 +69,7 @@ export function AccountsPage() {
         </div>
       )}
 
-      {!accounts.length && (
-        <div className="text-sm text-muted-foreground">No accounts connected yet.</div>
-      )}
+      {!accounts.length && <div className="text-sm text-muted-foreground">尚未连接账户。</div>}
 
       {reconnectError && (
         <p role="alert" className="text-sm text-destructive">
@@ -81,7 +79,7 @@ export function AccountsPage() {
 
       <Button className="self-start gap-2" onClick={() => setShowAddAccount(true)}>
         <PlusIcon className="size-4" />
-        Connect new account
+        连接新账户
       </Button>
 
       {showAddAccount && <AddAccountModal onClose={() => setShowAddAccount(false)} />}
@@ -102,9 +100,9 @@ const statusColors: Record<AccountStatus, string> = {
 }
 
 const statusLabels: Record<AccountStatus, string> = {
-  pending: "Connecting...",
-  connected: "Connected",
-  disconnected: "Failed to connect",
+  pending: "连接中…",
+  connected: "已连接",
+  disconnected: "连接失败",
 }
 
 function Account({
@@ -191,7 +189,7 @@ const MoreMenu = ({ onReconnect }: { onReconnect: () => void }) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={onReconnect}>Reconnect...</DropdownMenuItem>
+        <DropdownMenuItem onClick={onReconnect}>重新连接…</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   )

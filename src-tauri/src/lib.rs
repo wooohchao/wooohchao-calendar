@@ -1,4 +1,6 @@
 mod deep_links;
+#[cfg(target_os = "macos")]
+mod dock;
 mod event_cache;
 mod events;
 mod external_themes;
@@ -20,6 +22,8 @@ mod single_instance;
 pub mod state;
 mod state_bridge;
 mod tasks;
+#[cfg(target_os = "macos")]
+mod tray;
 mod watchers;
 
 use routes::caldir::{CaldirApi, CaldirApiImpl};
@@ -36,6 +40,8 @@ use tauri::Manager;
 use tauri_plugin_deep_link::DeepLinkExt;
 use tauri_plugin_dialog::DialogExt;
 use taurpc::Router;
+
+const BACKGROUND_ARG: &str = "--background";
 
 const MIN_WINDOW_WIDTH: f64 = 300.0;
 const MIN_WINDOW_HEIGHT: f64 = 600.0;
@@ -156,6 +162,8 @@ fn focus_main_window<R: tauri::Runtime>(app: &tauri::AppHandle<R>) -> bool {
     let Some(window) = app.get_webview_window("main") else {
         return false;
     };
+    #[cfg(target_os = "macos")]
+    dock::set_visible(app, true);
     let _ = window.unminimize();
     let _ = window.show();
     let _ = window.set_focus();
@@ -181,6 +189,10 @@ fn spawn_reminder_loop_if_needed(app: &tauri::App, state: Arc<AppState>) {
 fn run_fatal_dialog(context: tauri::Context<tauri::Wry>, message: String) {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            None,
+        ))
         .setup(move |app| {
             // The windows from tauri.conf.json are created regardless; keep
             // only the dialog visible.
@@ -190,7 +202,7 @@ fn run_fatal_dialog(context: tauri::Context<tauri::Wry>, message: String) {
             let handle = app.handle().clone();
             app.dialog()
                 .message(&message)
-                .title("renCal")
+                .title("calendar")
                 .show(move |_| handle.exit(1));
             Ok(())
         })
@@ -232,13 +244,22 @@ pub async fn run() {
     #[cfg(target_os = "linux")]
     let instance_listener = instance_guard.take_listener();
 
-    let context = tauri::generate_context!();
+    let background_launch =
+        cfg!(target_os = "macos") && is_background_launch(&std::env::args().collect::<Vec<_>>());
+    let mut context = tauri::generate_context!();
+    if background_launch {
+        // 在创建窗口前关闭可见性，避免登录启动时主日历闪现。
+        for window in &mut context.config_mut().app.windows {
+            window.visible = false;
+            window.focus = false;
+        }
+    }
     let state = match AppState::load(Some(bundled_providers_dir(&context))) {
         Ok(state) => Arc::new(state),
         Err(err) => {
             run_fatal_dialog(
                 context,
-                format!("renCal cannot read caldir's config.toml:\n{err}"),
+                format!("calendar cannot read caldir's config.toml:\n{err}"),
             );
             return;
         }
@@ -248,7 +269,7 @@ pub async fn run() {
         Err(err) => {
             run_fatal_dialog(
                 context,
-                format!("renCal cannot initialize plugin storage:\n{err}"),
+                format!("calendar cannot initialize plugin storage:\n{err}"),
             );
             return;
         }
@@ -258,8 +279,10 @@ pub async fn run() {
     let builder = tauri::Builder::default();
 
     #[cfg(any(target_os = "macos", target_os = "windows"))]
-    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-        focus_main_window(app);
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+        if !cfg!(target_os = "macos") || !is_background_launch(&args) {
+            focus_main_window(app);
+        }
     }));
 
     // Native macOS menu bar
@@ -268,7 +291,7 @@ pub async fn run() {
         .menu(menu::build_menu)
         .on_menu_event(menu::handle_menu_event);
 
-    builder
+    let app = builder
         .plugin(tauri_plugin_deep_link::init())
         .plugin(
             tauri_plugin_log::Builder::new()
@@ -292,9 +315,34 @@ pub async fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_updater::Builder::new().build())
-        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            if cfg!(target_os = "macos") {
+                Some(vec![BACKGROUND_ARG])
+            } else {
+                None
+            },
+        ))
         .setup(move |app| {
+            #[cfg(target_os = "macos")]
+            if background_launch {
+                dock::set_visible(app.handle(), false);
+            }
+            #[cfg(target_os = "macos")]
+            {
+                // 保留已有开关状态；为已开启的旧启动项补上静默参数。
+                use tauri_plugin_autostart::ManagerExt;
+                let autolaunch = app.autolaunch();
+                match autolaunch.is_enabled() {
+                    Ok(true) => {
+                        if let Err(error) = autolaunch.enable() {
+                            log::error!("更新静默自启动参数失败: {error}");
+                        }
+                    }
+                    Ok(false) => {}
+                    Err(error) => log::error!("读取自启动状态失败: {error}"),
+                }
+            }
             if let Some(urls) = app.deep_link().get_current()? {
                 let urls: Vec<String> = urls.into_iter().map(|url| url.to_string()).collect();
                 deep_links::enqueue_urls(app.handle(), &state.deep_links, &urls);
@@ -350,9 +398,29 @@ pub async fn run() {
                 )));
             }
 
+            #[cfg(target_os = "macos")]
+            tray::setup(app)?;
+
             Ok(())
         })
         .on_window_event(|window, event| {
+            #[cfg(target_os = "macos")]
+            if window.label() == "main" && matches!(event, tauri::WindowEvent::Focused(true)) {
+                dock::set_visible(window.app_handle(), true);
+            }
+            #[cfg(target_os = "macos")]
+            if window.label() == "tray" {
+                match event {
+                    tauri::WindowEvent::Focused(false) => {
+                        let _ = window.hide();
+                    }
+                    tauri::WindowEvent::CloseRequested { api, .. } => {
+                        api.prevent_close();
+                        let _ = window.hide();
+                    }
+                    _ => {}
+                }
+            }
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 // Hide the main window instead of closing it so the app keeps
                 // running in the background (e.g. for notifications).
@@ -361,23 +429,61 @@ pub async fn run() {
                 if window.label() == "main" && !needs_native_decorations() {
                     api.prevent_close();
                     let _ = window.hide();
+                    #[cfg(target_os = "macos")]
+                    dock::set_visible(window.app_handle(), false);
                 }
             }
         })
         .invoke_handler(router.into_handler())
         .build(context)
-        .expect("error while building tauri application")
-        .run(|_app_handle, _event| {
-            #[cfg(target_os = "macos")]
-            if let tauri::RunEvent::Reopen {
-                has_visible_windows,
-                ..
-            } = _event
-                && !has_visible_windows
-                && let Some(window) = _app_handle.get_webview_window("main")
-            {
-                let _ = window.show();
-                let _ = window.set_focus();
+        .expect("error while building tauri application");
+    #[cfg(target_os = "macos")]
+    let mut minimize_observer = None;
+    app.run(move |_app_handle, _event| {
+        #[cfg(target_os = "macos")]
+        match &_event {
+            tauri::RunEvent::Ready => {
+                // 配置窗口在 setup 中创建，Ready 时才能注册原生通知。
+                minimize_observer = Some(
+                    dock::MinimizeObserver::new(_app_handle)
+                        .expect("error while observing main window minimization"),
+                );
             }
-        });
+            tauri::RunEvent::Exit => {
+                minimize_observer.take();
+            }
+            _ => {}
+        }
+        #[cfg(target_os = "macos")]
+        if let tauri::RunEvent::Reopen {
+            has_visible_windows,
+            ..
+        } = _event
+            && !has_visible_windows
+        {
+            focus_main_window(_app_handle);
+        }
+    });
+}
+
+fn is_background_launch(args: &[String]) -> bool {
+    args.iter().any(|arg| arg == BACKGROUND_ARG)
+}
+
+#[cfg(test)]
+mod startup_tests {
+    use super::is_background_launch;
+
+    #[test]
+    fn login_launch_stays_hidden_but_manual_launch_opens_main() {
+        assert!(is_background_launch(&[
+            "calendar".into(),
+            "--background".into()
+        ]));
+        assert!(!is_background_launch(&["calendar".into()]));
+        assert!(!is_background_launch(&[
+            "calendar".into(),
+            "rencal://event/example".into()
+        ]));
+    }
 }

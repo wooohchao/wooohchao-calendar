@@ -42,15 +42,12 @@ export function DeleteConfirmDialog({
     <Dialog open={event !== null} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className={cn(isRecurring && "sm:max-w-xl")}>
         <DialogHeader>
-          <DialogTitle>{isRecurring ? "Delete recurring event" : "Delete event"}</DialogTitle>
+          <DialogTitle>{isRecurring ? "删除重复日程" : "删除日程"}</DialogTitle>
           <DialogDescription>
             {isRecurring ? (
-              <>
-                {name ? <>The event {name}</> : "This event"} is part of a recurring series. Which
-                events do you want to delete?
-              </>
+              <>{name ? <>日程 {name}</> : "此日程"} 属于重复日程。请选择要删除的范围。</>
             ) : (
-              <>Are you sure you want to delete {name ? <>the event {name}</> : "this event"}?</>
+              <>确定要删除 {name ? <>日程 {name}</> : "此日程"}?</>
             )}
           </DialogDescription>
         </DialogHeader>
@@ -58,18 +55,18 @@ export function DeleteConfirmDialog({
           {isRecurring ? (
             <>
               <Button variant="secondary" onClick={onDeleteThis}>
-                Only this event
+                仅此日程
               </Button>
               <Button variant="destructive" onClick={onDeleteFuture}>
-                This and future events
+                此日程及后续日程
               </Button>
               <Button variant="destructive" onClick={onDeleteAll}>
-                All events
+                所有日程
               </Button>
             </>
           ) : (
             <Button variant="destructive" onClick={onDeleteThis}>
-              Delete
+              删除
             </Button>
           )}
         </DialogFooter>

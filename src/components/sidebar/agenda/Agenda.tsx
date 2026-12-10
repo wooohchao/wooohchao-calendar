@@ -139,7 +139,7 @@ export function Agenda() {
   }
 
   if (events.length === 0) {
-    return <div className="p-2 text-sm text-muted-foreground">No events</div>
+    return <div className="p-2 text-sm text-muted-foreground">暂无日程</div>
   }
 
   return (

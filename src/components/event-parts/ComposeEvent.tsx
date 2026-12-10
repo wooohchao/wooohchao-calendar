@@ -134,7 +134,7 @@ export const ComposeEventInner = ({
           }}
           className="w-full"
         >
-          Add Event
+          添加日程
         </Button>
       </div>
     </>

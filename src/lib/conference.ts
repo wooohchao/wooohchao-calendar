@@ -15,8 +15,8 @@ export type EventConference =
 
 export const conferenceLabel: Record<ConferenceProvider, string> = {
   google: "Google Meet",
-  outlook: "Meeting",
-  proton: "Meeting",
+  outlook: "会议",
+  proton: "会议",
 }
 
 /** A meeting link found in free-form event text, unlike a stored `EventConference`. */

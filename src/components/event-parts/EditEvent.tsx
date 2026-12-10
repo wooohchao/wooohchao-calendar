@@ -156,8 +156,8 @@ export const EditEvent = ({
       void requestSync()
       setActiveEventKey(null)
     } catch (err) {
-      const message = getErrorMessage(err, "Failed to respond to invite")
-      toast.error("Failed to respond to invite", { description: message })
+      const message = getErrorMessage(err, "回复邀请失败")
+      toast.error("回复邀请失败", { description: message })
       console.error("rsvp failed:", err)
     }
   }
@@ -263,11 +263,11 @@ const OverflowMenu = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={onDuplicate}>
-          Duplicate event
+          复制日程
           <DropdownMenuShortcut>D</DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem variant="destructive" onClick={onDelete}>
-          Delete event
+          删除日程
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

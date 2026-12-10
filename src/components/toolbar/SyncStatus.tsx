@@ -28,7 +28,7 @@ export const SyncStatus = () => {
 
   let icon = <CloudCheckIcon className="size-5 text-muted-foreground pointer-events-none" />
 
-  let tooltipContent: ReactNode = <>Up-to-date</>
+  let tooltipContent: ReactNode = <>已是最新</>
 
   if (pendingCount) {
     icon = <CloudIcon className="size-5 text-muted-foreground pointer-events-none" />
@@ -37,12 +37,12 @@ export const SyncStatus = () => {
 
   if (syncStatus === "checking") {
     icon = <CloudIcon className="size-5 text-muted-foreground pointer-events-none" isLoading />
-    tooltipContent = <>Checking for changes...</>
+    tooltipContent = <>正在检查更改…</>
   }
 
   if (syncStatus === "syncing") {
     icon = <SyncingIcon className="size-4 text-muted-foreground animate-spin pointer-events-none" />
-    tooltipContent = <>Syncing...</>
+    tooltipContent = <>同步中…</>
   }
 
   if (syncError) {
@@ -52,7 +52,7 @@ export const SyncStatus = () => {
 
   if (!isOnline) {
     icon = <CloudOffIcon className="size-4 text-error pointer-events-none" />
-    tooltipContent = <>No internet connection</>
+    tooltipContent = <>未连接网络</>
   }
 
   const button = (
@@ -104,13 +104,13 @@ const ChangesPreview = ({ pendingPreviews }: { pendingPreviews: SyncPreview[] })
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="font-medium">Click to sync</div>
+      <div className="font-medium">点击同步</div>
 
       {pendingPreviews.map((p) => {
         const parts: string[] = []
 
-        if (p.to_pull_count > 0) parts.push(`${p.to_pull_count} to pull`)
-        if (p.to_push_count > 0) parts.push(`${p.to_push_count} to push`)
+        if (p.to_pull_count > 0) parts.push(`${p.to_pull_count} 项待下载`)
+        if (p.to_push_count > 0) parts.push(`${p.to_push_count} 项待上传`)
 
         return (
           <div key={p.calendar_slug} className="text-xs text-muted-foreground">

@@ -53,7 +53,7 @@ function getQueryValues(query: string): number[] {
 }
 
 function humanDuration(mins: number): string {
-  if (mins === 0) return "At time of event"
+  if (mins === 0) return "日程开始时"
 
   if (mins < 0) {
     // Negative means "after event start" — used for all-day event reminders
@@ -63,7 +63,7 @@ function humanDuration(mins: number): string {
       .toString()
       .padStart(2, "0")
     const m = (afterMins % 60).toString().padStart(2, "0")
-    return `On day of event (${h}:${m})`
+    return `日程当天（${h}:${m}）`
   }
 
   const months = Math.floor(mins / MONTH_MINUTES)
@@ -73,22 +73,22 @@ function humanDuration(mins: number): string {
   const minutes = mins % HOUR_MINUTES
 
   return [
-    { value: months, unit: "month" },
-    { value: weeks, unit: "week" },
-    { value: days, unit: "day" },
-    { value: hours, unit: "hour" },
-    { value: minutes, unit: "minute" },
+    { value: months, unit: "个月" },
+    { value: weeks, unit: "周" },
+    { value: days, unit: "天" },
+    { value: hours, unit: "小时" },
+    { value: minutes, unit: "分钟" },
   ]
     .filter(({ value }) => value > 0)
-    .map(({ value, unit }) => `${value} ${unit}${value === 1 ? "" : "s"}`)
-    .join(", ")
+    .map(({ value, unit }) => `${value} ${unit}`)
+    .join(" ")
 }
 
 export function ReminderSelect({
   reminders,
   onSelect,
   onRemove,
-  placeholder = "Reminders",
+  placeholder = "提醒",
   addon,
   ghost,
   withInputGroupAddon = true,
@@ -141,7 +141,7 @@ export function ReminderSelect({
             ))}
           </CommandGroup>
         ) : (
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>没有找到结果。</CommandEmpty>
         )}
       </Combobox>
 
@@ -195,7 +195,7 @@ const HumanDuration = ({ mins }: { mins: number }) => {
   return (
     <div className="flex gap-1.5 items-baseline">
       <span>{humanDuration(mins)}</span>
-      {mins > 0 && <span className="text-muted-foreground">before</span>}
+      {mins > 0 && <span className="text-muted-foreground">前</span>}
     </div>
   )
 }

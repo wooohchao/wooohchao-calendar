@@ -36,7 +36,7 @@ function OrbitRing({ className, ...props }: React.ComponentProps<"span">) {
             transform: "translate(-50%, -50%)",
           }}
         />
-        <span className="sr-only">Loading</span>
+        <span className="sr-only">加载中</span>
       </span>
     </>
   )

@@ -37,7 +37,7 @@ export function RenameCalendarModal({
       await onSubmit(trimmedName)
       onClose()
     } catch (err) {
-      setError(getErrorMessage(err, "Failed to rename calendar"))
+      setError(getErrorMessage(err, "重命名日历失败"))
     } finally {
       setIsSaving(false)
     }
@@ -48,8 +48,8 @@ export function RenameCalendarModal({
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <DialogHeader>
-            <DialogTitle>Rename calendar</DialogTitle>
-            <DialogDescription>Choose a new display name for this calendar.</DialogDescription>
+            <DialogTitle>重命名日历</DialogTitle>
+            <DialogDescription>为此日历选择新的显示名称。</DialogDescription>
           </DialogHeader>
 
           <div className="flex flex-col gap-2">
@@ -58,19 +58,19 @@ export function RenameCalendarModal({
               value={name}
               disabled={isSaving}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Calendar name"
+              placeholder="日历名称"
               aria-invalid={!trimmedName || !!error}
             />
-            {!trimmedName && <p className="text-sm text-destructive">Enter a calendar name.</p>}
+            {!trimmedName && <p className="text-sm text-destructive">请输入日历名称。</p>}
             {error && <p className="text-sm text-destructive">{error}</p>}
           </div>
 
           <DialogFooter>
             <Button type="button" variant="ghost" onClick={onClose} disabled={isSaving}>
-              Cancel
+              取消
             </Button>
             <Button type="submit" disabled={!trimmedName || isSaving}>
-              {isSaving ? "Saving..." : "Save"}
+              {isSaving ? "保存中…" : "保存"}
             </Button>
           </DialogFooter>
         </form>

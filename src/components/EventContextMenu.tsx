@@ -54,17 +54,17 @@ export function EventContextMenu({
             })
           }}
         >
-          Edit event
+          编辑日程
         </ContextMenuItem>
         {canDuplicate && (
           <ContextMenuItem onClick={() => triggerDuplicate(event, anchorRef.current)}>
-            Duplicate event
+            复制日程
             <ContextMenuShortcut>D</ContextMenuShortcut>
           </ContextMenuItem>
         )}
         {canDelete && (
           <ContextMenuItem variant="destructive" onClick={() => triggerDelete(event)}>
-            Delete event
+            删除日程
           </ContextMenuItem>
         )}
       </ContextMenuContent>

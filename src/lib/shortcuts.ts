@@ -16,14 +16,14 @@ export interface ShortcutDef {
   bindings: readonly ShortcutBinding[]
 }
 
-export const SHORTCUT_GROUPS = ["Navigation", "View", "General"] as const
+export const SHORTCUT_GROUPS = ["导航", "视图", "通用"] as const
 export type ShortcutGroup = (typeof SHORTCUT_GROUPS)[number]
 
 export const SHORTCUTS = [
   {
     id: "next-day",
-    group: "Navigation",
-    label: "Next day",
+    group: "导航",
+    label: "下一天",
     bindings: [
       { keys: "right", type: "hotkey" },
       { keys: "l", type: "char" },
@@ -31,8 +31,8 @@ export const SHORTCUTS = [
   },
   {
     id: "prev-day",
-    group: "Navigation",
-    label: "Previous day",
+    group: "导航",
+    label: "上一天",
     bindings: [
       { keys: "left", type: "hotkey" },
       { keys: "h", type: "char" },
@@ -40,8 +40,8 @@ export const SHORTCUTS = [
   },
   {
     id: "next-week",
-    group: "Navigation",
-    label: "Next week",
+    group: "导航",
+    label: "下一周",
     bindings: [
       { keys: "down", type: "hotkey" },
       { keys: "j", type: "char" },
@@ -49,8 +49,8 @@ export const SHORTCUTS = [
   },
   {
     id: "prev-week",
-    group: "Navigation",
-    label: "Previous week",
+    group: "导航",
+    label: "上一周",
     bindings: [
       { keys: "up", type: "hotkey" },
       { keys: "k", type: "char" },
@@ -58,74 +58,74 @@ export const SHORTCUTS = [
   },
   {
     id: "next-month",
-    group: "Navigation",
-    label: "Next month",
+    group: "导航",
+    label: "下个月",
     bindings: [{ keys: "ctrl+d", type: "hotkey" }],
   },
   {
     id: "prev-month",
-    group: "Navigation",
-    label: "Previous month",
+    group: "导航",
+    label: "上个月",
     bindings: [{ keys: "ctrl+u", type: "hotkey" }],
   },
   {
     id: "next-event",
-    group: "Navigation",
-    label: "Next event",
+    group: "导航",
+    label: "下一个日程",
     bindings: [{ keys: "tab", type: "hotkey" }],
   },
   {
     id: "prev-event",
-    group: "Navigation",
-    label: "Previous event",
+    group: "导航",
+    label: "上一个日程",
     bindings: [{ keys: "shift+tab", type: "hotkey" }],
   },
   {
     id: "today",
-    group: "Navigation",
-    label: "Go to today",
+    group: "导航",
+    label: "回到今天",
     bindings: [{ keys: "t", type: "char" }],
   },
   {
     id: "go-to-date",
-    group: "Navigation",
-    label: "Go to date...",
+    group: "导航",
+    label: "跳转到日期…",
     bindings: [{ keys: ".", type: "char" }],
   },
   {
     id: "month",
-    group: "View",
-    label: "Display month view",
+    group: "视图",
+    label: "显示月视图",
     bindings: [{ keys: "m", type: "char" }],
   },
   {
     id: "board",
-    group: "View",
-    label: "Display board view",
+    group: "视图",
+    label: "显示看板视图",
     bindings: [{ keys: "b", type: "char" }],
   },
   {
     id: "week",
-    group: "View",
-    label: "Display week view",
+    group: "视图",
+    label: "显示周视图",
     bindings: [{ keys: "w", type: "char" }],
   },
   {
     id: "switch-group",
-    group: "View",
-    label: "Switch calendar group",
+    group: "视图",
+    label: "切换日历分组",
     bindings: [{ keys: "g", type: "char" }],
   },
   {
     id: "toggle-sidebar",
-    group: "View",
-    label: "Toggle sidebar",
+    group: "视图",
+    label: "切换侧边栏",
     bindings: [{ keys: "ctrl+b", type: "hotkey" }],
   },
   {
     id: "search",
-    group: "General",
-    label: "Search",
+    group: "通用",
+    label: "搜索",
     bindings: [
       { keys: "mod+f", type: "hotkey", hidden: true },
       { keys: "mod+p", type: "hotkey", hidden: true },
@@ -134,56 +134,56 @@ export const SHORTCUTS = [
   },
   {
     id: "compose-event",
-    group: "General",
-    label: "Compose new event",
+    group: "通用",
+    label: "新建日程",
     bindings: [{ keys: "c", type: "char" }],
   },
   {
     id: "add-event",
-    group: "General",
-    label: "Add event to selected day",
+    group: "通用",
+    label: "在选定日期添加日程",
     bindings: [{ keys: "a", type: "char" }],
   },
   {
     id: "duplicate-event",
-    group: "General",
-    label: "Duplicate selected event",
+    group: "通用",
+    label: "复制选中日程",
     bindings: [{ keys: "d", type: "char" }],
   },
   {
     id: "toggle-invites",
-    group: "General",
-    label: "Toggle invitations",
+    group: "通用",
+    label: "切换邀请列表",
     bindings: [{ keys: "i", type: "char" }],
   },
   {
     id: "sync",
-    group: "General",
-    label: "Sync now",
+    group: "通用",
+    label: "立即同步",
     bindings: [{ keys: "s", type: "char" }],
   },
   {
     id: "settings",
-    group: "General",
-    label: "Go to settings",
+    group: "通用",
+    label: "打开设置",
     bindings: [{ keys: "mod+comma", type: "hotkey" }],
   },
   {
     id: "toggle-theme",
-    group: "General",
-    label: "Toggle theme",
+    group: "通用",
+    label: "切换主题",
     bindings: [{ keys: "mod+shift+t", type: "hotkey" }],
   },
   {
     id: "shortcuts",
-    group: "General",
-    label: "Show keyboard shortcuts",
+    group: "通用",
+    label: "显示快捷键",
     bindings: [{ keys: "?", type: "char", allowShift: true }],
   },
   {
     id: "command-palette",
-    group: "General",
-    label: "Open command palette",
+    group: "通用",
+    label: "打开命令面板",
     // enableOnFormTags so mod+k works (and toggles closed) while an input is focused.
     bindings: [{ keys: "mod+k", type: "hotkey", enableOnFormTags: true }],
   },

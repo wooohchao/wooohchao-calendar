@@ -40,8 +40,8 @@ export async function updateAndSyncEvent(
     // Roll back: the optimistic pass replaced the row with `current`, so find it
     // by `current`'s key and restore the original.
     setCalendarEvents((prev) => prev.map((e) => (eventKey(e) === eventKey(current) ? original : e)))
-    const message = getErrorMessage(err, "Failed to save event")
-    toast.error("Failed to save event", { description: message })
+    const message = getErrorMessage(err, "保存日程失败")
+    toast.error("保存日程失败", { description: message })
     console.error("update_event failed:", err)
   }
 }

@@ -104,7 +104,7 @@ notarize: ensure-providers
   for bin in src-tauri/providers/caldir-provider-*; do
     codesign --sign "$APPLE_SIGNING_IDENTITY" --timestamp --options runtime --force "$bin"
   done
-  # Updater artifacts (and their signing key) are produced in CI, not here.
+  # 本定制版已关闭自动更新产物。
   NO_STRIP=true pnpm tauri build --config '{ "bundle": { "createUpdaterArtifacts": false } }'
 
 # Download the caldir provider binaries pinned in src-tauri/Cargo.toml, unless already installed.

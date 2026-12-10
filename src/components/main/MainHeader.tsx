@@ -38,9 +38,9 @@ export function MainHeader({
       <div className="flex gap-2 items-center">
         <ToggleSidebarButton />
 
-        <ShortcutTooltip text="Go to Today" shortcut="t">
+        <ShortcutTooltip text="回到今天" shortcut="t">
           <Button tabIndex={-1} variant="secondary" onClick={() => navigateToDate(today())}>
-            Today
+            今天
           </Button>
         </ShortcutTooltip>
 
@@ -64,9 +64,9 @@ export function MainHeader({
 }
 
 const CALENDAR_VIEW_OPTIONS: { view: CalendarView; name: string; shortcut: string }[] = [
-  { view: "week", name: "Week", shortcut: "W" },
-  { view: "month", name: "Month", shortcut: "M" },
-  { view: "board", name: "Board", shortcut: "B" },
+  { view: "week", name: "周", shortcut: "W" },
+  { view: "month", name: "月", shortcut: "M" },
+  { view: "board", name: "看板", shortcut: "B" },
 ]
 
 const CalendarViewDropdown = ({
@@ -82,7 +82,7 @@ const CalendarViewDropdown = ({
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button tabIndex={-1} variant="secondary" className="min-w-24 justify-between">
-          {currentView?.name ?? "View"}
+          {currentView?.name ?? "视图"}
           <ChevronDownIcon className="size-3 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>

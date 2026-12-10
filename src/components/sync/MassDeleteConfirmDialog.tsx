@@ -25,10 +25,9 @@ export function MassDeleteConfirmDialog() {
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && cancelMassDelete()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Confirm large deletion</DialogTitle>
+          <DialogTitle>确认批量删除</DialogTitle>
           <DialogDescription>
-            Syncing would delete {totalDeletes} event{totalDeletes === 1 ? "" : "s"} from{" "}
-            {items.length} calendar{items.length === 1 ? "" : "s"}. Continue?
+            同步将从 {items.length} 个日历中删除 {totalDeletes} 个日程。是否继续？
           </DialogDescription>
         </DialogHeader>
         <ul className="flex flex-col gap-1 text-sm">
@@ -44,13 +43,13 @@ export function MassDeleteConfirmDialog() {
         </ul>
         <DialogFooter className="flex gap-2">
           <Button variant="secondary" onClick={cancelMassDelete} autoFocus>
-            Cancel
+            取消
           </Button>
           <Button variant="secondary" onClick={() => void discardMassDelete()}>
-            Restore events
+            恢复日程
           </Button>
           <Button variant="destructive" onClick={() => void confirmMassDelete()}>
-            Delete {totalDeletes} event{totalDeletes === 1 ? "" : "s"}
+            删除 {totalDeletes} 个日程
           </Button>
         </DialogFooter>
       </DialogContent>

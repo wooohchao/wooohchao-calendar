@@ -6,15 +6,15 @@ export function RsvpBar({ onRsvp }: { onRsvp: (response: ResponseStatus) => void
   return (
     <div className="flex gap-1.5 p-3 justify-between">
       <Button size="sm" variant="secondary" onClick={() => onRsvp("tentative")}>
-        Maybe
+        待定
       </Button>
 
       <div className="flex gap-1.5">
         <Button size="sm" variant="secondary" onClick={() => onRsvp("declined")}>
-          Decline
+          拒绝
         </Button>
         <Button size="sm" variant="default" onClick={() => onRsvp("accepted")}>
-          Accept
+          接受
         </Button>
       </div>
     </div>

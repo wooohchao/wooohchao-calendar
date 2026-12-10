@@ -163,8 +163,8 @@ export function DuplicateEventProvider({ children }: { children: ReactNode }) {
       {children}
       <RecurrenceConfirmDialog
         isOpen={pending !== null}
-        title="Duplicate recurring event"
-        description="This event is part of a recurring series. Which events do you want to duplicate?"
+        title="复制重复日程"
+        description="此日程属于重复日程。请选择要复制的范围。"
         onClose={closeDialog}
         onApplyToThis={handleDuplicateThis}
         onApplyToFuture={handleDuplicateFuture}

@@ -12,8 +12,8 @@ export function useEventDeepLinks(): void {
   useEffect(() => {
     const showError = (error: unknown) => {
       console.error("Failed to open event deep link:", error)
-      toast.error("Couldn’t open event", {
-        description: getErrorMessage(error, "Failed to load the linked event"),
+      toast.error("无法打开日程", {
+        description: getErrorMessage(error, "加载链接中的日程失败"),
       })
     }
 
@@ -28,7 +28,7 @@ export function useEventDeepLinks(): void {
             if (event) {
               eventToOpen = event
             } else {
-              toast.error("Event not found", { description: "No matching local event." })
+              toast.error("未找到日程", { description: "没有匹配的本地日程。" })
             }
           } catch (error) {
             showError(error)

@@ -19,7 +19,7 @@ function capitalize(s: string) {
 }
 
 export const getProviderDisplayName = (name: string | null) => {
-  if (!name) return "Unknown"
+  if (!name) return "未知"
   return providerDisplayName[name] || capitalize(name)
 }
 

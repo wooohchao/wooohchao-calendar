@@ -54,8 +54,8 @@ export type DetectedUrlSource = "location" | "description"
 export type DetectedUrl = { url: string; source: DetectedUrlSource }
 
 export const detectedUrlSourceLabel: Record<DetectedUrlSource, string> = {
-  location: "Linked in event location",
-  description: "Linked in event notes",
+  location: "来自日程地点的链接",
+  description: "来自日程备注的链接",
 }
 
 /**

@@ -70,7 +70,7 @@ function JoinMeetingButton({ url, dateInfo }: { url: string; dateInfo: EventDate
       onMouseDown={(e) => e.preventDefault()}
       onClick={handleClick}
     >
-      Join
+      加入会议
     </Button>
   )
 }
@@ -88,6 +88,6 @@ function getTimeLabel(event: CalendarEvent, dateKey: string, timeFormat: TimeFor
   }
 
   return formatDateKey(start) === dateKey
-    ? `Starts at ${formatTime(start, timeFormat)}`
-    : `Ends at ${formatTime(end, timeFormat)}`
+    ? `开始于 ${formatTime(start, timeFormat)}`
+    : `结束于 ${formatTime(end, timeFormat)}`
 }

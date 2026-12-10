@@ -29,12 +29,12 @@ export function AddSubscriptionModal({ onClose }: { onClose: () => void }) {
 
     const trimmedUrl = url.trim()
     if (!trimmedUrl) {
-      setError("Please enter a calendar URL")
+      setError("请输入日历链接")
       return
     }
 
     if (!isSupportedCalendarUrl(trimmedUrl)) {
-      setError("Please enter a webcal, http, or https URL")
+      setError("请输入 webcal、http 或 https 链接")
       return
     }
 
@@ -42,7 +42,7 @@ export function AddSubscriptionModal({ onClose }: { onClose: () => void }) {
       await connectWithCredentials(WEBCAL_PROVIDER, [{ id: "url", value: trimmedUrl }])
       onClose()
     } catch (err) {
-      setError(getErrorMessage(err, "Failed to add subscription"))
+      setError(getErrorMessage(err, "添加订阅失败"))
     }
   }
 
@@ -50,9 +50,9 @@ export function AddSubscriptionModal({ onClose }: { onClose: () => void }) {
     <Modal onClose={onClose}>
       <div className="flex flex-col gap-6">
         <DialogHeader className="flex flex-col gap-4 mt-2">
-          <DialogTitle className="text-center">Add subscription</DialogTitle>
+          <DialogTitle className="text-center">添加订阅</DialogTitle>
           <DialogDescription className="text-center">
-            Paste a public .ics calendar feed URL (webcal or http)
+            粘贴公开的 .ics 日历订阅链接（webcal 或 http）
           </DialogDescription>
         </DialogHeader>
 
@@ -71,7 +71,7 @@ export function AddSubscriptionModal({ onClose }: { onClose: () => void }) {
 
           <div className="flex justify-end">
             <Button type="submit" disabled={isConnecting || !url.trim()} className="mt-3">
-              {isConnecting ? "Adding..." : "Add subscription"}
+              {isConnecting ? "添加中…" : "添加订阅"}
             </Button>
           </div>
         </form>

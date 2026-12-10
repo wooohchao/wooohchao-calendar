@@ -70,7 +70,10 @@ export function CalendarsColumn({ selectedGroup }: { selectedGroup: string }) {
   const calendarsByProvider = Object.groupBy(remoteCalendars, (c) => c.provider as string)
 
   return (
-    <SettingsContent className="grow py-5">
+    <SettingsContent className="grow gap-2">
+      <div className="flex h-7 shrink-0 items-center px-2">
+        <span className="text-sm text-muted-foreground heading">日历</span>
+      </div>
       {!!calendars.length && (
         <div className="flex flex-col gap-4">
           {Object.entries(calendarsByProvider).map(([provider, cals]) => (
@@ -85,7 +88,7 @@ export function CalendarsColumn({ selectedGroup }: { selectedGroup: string }) {
 
           {localCalendars.length > 0 && (
             <CalendarAccount
-              title="Local-only"
+              title="仅本地"
               calendars={localCalendars}
               selectedCalendarSlugs={selectedCalendarSlugs}
               onCalendarEnabledChange={setCalendarEnabled}
@@ -94,7 +97,9 @@ export function CalendarsColumn({ selectedGroup }: { selectedGroup: string }) {
         </div>
       )}
 
-      {!calendars.length && <div className="text-sm text-muted-foreground">No calendars yet.</div>}
+      {!calendars.length && (
+        <div className="px-2 py-2 text-sm text-muted-foreground">暂无日历。</div>
+      )}
 
       <Button
         variant="secondary"
@@ -102,7 +107,7 @@ export function CalendarsColumn({ selectedGroup }: { selectedGroup: string }) {
         onClick={() => setShowAddSubscriptionModal(true)}
       >
         <RssIcon className="size-4" />
-        Add subscription
+        添加订阅
       </Button>
 
       {showAddSubscriptionModal && (
@@ -207,7 +212,7 @@ function CalendarDropdownMenuWrapper({
     <div className="flex items-center gap-3">
       <div className="grow">{children}</div>
 
-      {isDefault && <span className="text-sm text-muted-foreground">Default</span>}
+      {isDefault && <span className="text-sm text-muted-foreground">默认</span>}
 
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
@@ -222,16 +227,12 @@ function CalendarDropdownMenuWrapper({
               if (!calendar.read_only) void setDefaultCalendar(calendar.slug)
             }}
           >
-            Set as default
+            设为默认
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setShowRenameModal(true)}>
-            Rename calendar
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setShowColorModal(true)}>
-            Change calendar color
-          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setShowRenameModal(true)}>重命名日历</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setShowColorModal(true)}>更改日历颜色</DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onClick={() => setShowDeleteDialog(true)}>
-            {calendar.provider === null ? "Delete calendar" : "Disconnect calendar"}
+            {calendar.provider === null ? "删除日历" : "断开日历连接"}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -286,7 +287,7 @@ function DeleteCalendarDialog({
       await onDeleted()
       onClose()
     } catch (err) {
-      setError(getErrorMessage(err, "Failed to delete calendar"))
+      setError(getErrorMessage(err, "删除日历失败"))
       setIsDeleting(false)
     }
   }
@@ -295,26 +296,26 @@ function DeleteCalendarDialog({
     <Dialog open onOpenChange={(isOpen) => !isOpen && !isDeleting && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{isLocal ? "Delete calendar" : "Disconnect calendar"}</DialogTitle>
+          <DialogTitle>{isLocal ? "删除日历" : "断开日历连接"}</DialogTitle>
           <DialogDescription>
             {isLocal
-              ? `Are you sure you want to delete "${calendarName}"? All events will be permanently deleted.`
-              : `Disconnect "${calendarName}"? This will delete the directory from this computer.`}
+              ? `确定删除“${calendarName}”吗？其中所有日程将被永久删除。`
+              : `确定断开“${calendarName}”吗？这将删除本机上的日历目录。`}
           </DialogDescription>
         </DialogHeader>
         {error && <p className="text-sm text-destructive">{error}</p>}
         <DialogFooter className="flex gap-2">
           <Button variant="secondary" onClick={onClose} disabled={isDeleting} autoFocus>
-            Cancel
+            取消
           </Button>
           <Button variant="destructive" onClick={() => void handleDelete()} disabled={isDeleting}>
             {isDeleting
               ? isLocal
-                ? "Deleting..."
-                : "Disconnecting..."
+                ? "删除中…"
+                : "正在断开…"
               : isLocal
-                ? "Delete calendar"
-                : "Disconnect calendar"}
+                ? "删除日历"
+                : "断开日历连接"}
           </Button>
         </DialogFooter>
       </DialogContent>

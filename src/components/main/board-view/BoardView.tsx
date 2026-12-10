@@ -41,10 +41,10 @@ export function BoardView() {
     }
 
     const bucketDefs: Record<string, { title: string; showDate: boolean; isToday: boolean }> = {
-      yesterday: { title: "Yesterday", showDate: false, isToday: false },
-      today: { title: "Today", showDate: false, isToday: true },
-      tomorrow: { title: "Tomorrow", showDate: false, isToday: false },
-      "this-week": { title: "This Week", showDate: true, isToday: false },
+      yesterday: { title: "昨天", showDate: false, isToday: false },
+      today: { title: "今天", showDate: false, isToday: true },
+      tomorrow: { title: "明天", showDate: false, isToday: false },
+      "this-week": { title: "本周", showDate: true, isToday: false },
     }
 
     const buckets = new Map<string, CalendarEvent[]>()

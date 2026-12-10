@@ -1,10 +1,12 @@
 import * as React from "react"
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker"
+import { zhCN } from "react-day-picker/locale"
 
 import { Button, buttonVariants } from "@/components/ui/button"
 
 import { useSettings } from "@/contexts/SettingsContext"
 
+import { chineseCalendarLabels } from "@/lib/calendar-locale"
 import { isoWeekNumber } from "@/lib/event-time"
 import { jsDateToPlainDate } from "@/lib/event-time/js-date"
 import { cn } from "@/lib/utils"
@@ -31,6 +33,8 @@ function Calendar({
 
   return (
     <DayPicker
+      locale={zhCN}
+      labels={chineseCalendarLabels}
       showOutsideDays={showOutsideDays}
       weekStartsOn={firstDayOfWeek === "sunday" ? 0 : 1}
       showWeekNumber={showWeekNumber}
@@ -42,7 +46,7 @@ function Calendar({
       )}
       captionLayout={captionLayout}
       formatters={{
-        formatMonthDropdown: (date) => date.toLocaleString("default", { month: "short" }),
+        formatMonthDropdown: (date) => date.toLocaleString("zh-CN", { month: "short" }),
         ...formatters,
       }}
       classNames={{

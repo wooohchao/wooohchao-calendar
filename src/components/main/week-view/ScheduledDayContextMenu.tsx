@@ -37,7 +37,7 @@ export function ScheduledDayContextMenu({ children, onCreateEvent }: ScheduledDa
             setTimeout(() => onCreateEvent(anchorRef.current!, clickYRef.current))
           }}
         >
-          Create event
+          创建日程
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>

@@ -141,7 +141,7 @@ export function AttendeesDisplay({
 
   return (
     <div className="flex flex-col">
-      {organizerAttendee && <AttendeeRow attendee={organizerAttendee} label="Organiser" />}
+      {organizerAttendee && <AttendeeRow attendee={organizerAttendee} label="组织者" />}
 
       {attendeeList
         .filter((a) => attendeeKey(a.email) !== (organizer ? attendeeKey(organizer.email) : null))
@@ -169,7 +169,7 @@ export function AttendeesDisplay({
 
               <InputGroupInput
                 value={inputValue}
-                placeholder={"Add participant"}
+                placeholder={"添加参与者"}
                 className="min-w-0 px-2 text-sm"
                 aria-invalid={hasInvalidEmail}
                 onChange={(e) => {

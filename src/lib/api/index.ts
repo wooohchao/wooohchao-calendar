@@ -1,3 +1,4 @@
+import { autostart } from "@/lib/api/autostart"
 import { events } from "@/lib/api/calendar-events"
 import { calendars } from "@/lib/api/calendars"
 import { contacts } from "@/lib/api/contacts"
@@ -7,8 +8,10 @@ import { providers } from "@/lib/api/providers"
 import { settings } from "@/lib/api/settings"
 import { sync } from "@/lib/api/sync"
 import { themes } from "@/lib/api/themes"
+import { windows } from "@/lib/api/windows"
 
 export const api = {
+  autostart,
   events,
   calendars,
   contacts,
@@ -18,6 +21,7 @@ export const api = {
   themes,
   notifications,
   plugins,
+  windows,
 } as const
 
 export type AppApi = typeof api

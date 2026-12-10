@@ -54,11 +54,11 @@ export function InvitesBadge() {
 
   return (
     <Popover>
-      <ShortcutTooltip text="Invitations" shortcut="i">
+      <ShortcutTooltip text="邀请" shortcut="i">
         <PopoverTrigger asChild>
           <button
             id={INVITES_BUTTON_EL_ID}
-            aria-label="Invitations"
+            aria-label="邀请"
             onFocus={(event) => {
               if (restoringFocusRef.current) event.preventDefault()
             }}
@@ -81,7 +81,7 @@ export function InvitesBadge() {
         }}
       >
         <PopoverArrow />
-        <div className="p-3 font-medium text-sm border-b">Invitations</div>
+        <div className="p-3 font-medium text-sm border-b">邀请</div>
         <div className="max-h-80 overflow-y-auto">
           {invites.map((invite) => (
             <InviteCard
@@ -106,7 +106,7 @@ function InviteCard({
   onRsvp: (invite: CalendarEvent, response: ResponseStatus) => void
   timeFormat: TimeFormat
 }) {
-  const organizerEmail = invite.organizer?.email ?? "Unknown"
+  const organizerEmail = invite.organizer?.email ?? "未知"
   const organizerName = invite.organizer?.name ?? organizerEmail
   const initial = organizerName.charAt(0).toUpperCase()
 
@@ -129,7 +129,7 @@ function InviteCard({
         <div className="flex flex-col gap-2 min-w-0">
           <div className="flex flex-col gap-0.5">
             <span className="font-medium text-sm truncate">{invite.summary}</span>
-            <span className="text-xs text-muted-foreground truncate">From: {organizerEmail}</span>
+            <span className="text-xs text-muted-foreground truncate">来自： {organizerEmail}</span>
             <span className="text-xs text-muted-foreground">{dateStr}</span>
           </div>
         </div>

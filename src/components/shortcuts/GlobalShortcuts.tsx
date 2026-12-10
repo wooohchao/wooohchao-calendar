@@ -102,9 +102,9 @@ export function GlobalShortcuts({
   // omitted when there's nothing to switch between, hiding its root command.
   const submenus: Partial<Record<PaletteSubmenu, SubmenuConfig>> = {
     themes: {
-      heading: "Theme",
-      placeholder: "Search themes…",
-      empty: "No themes found.",
+      heading: "主题",
+      placeholder: "搜索主题…",
+      empty: "没有找到主题。",
       items: descriptors.map((d) => ({ id: d.id, label: d.name })),
       activeId: theme,
       onSelect: setTheme,
@@ -112,9 +112,9 @@ export function GlobalShortcuts({
   }
   if (groupOptions.length >= 2) {
     submenus["calendar-groups"] = {
-      heading: "Group",
-      placeholder: "Search groups…",
-      empty: "No groups found.",
+      heading: "分组",
+      placeholder: "搜索分组…",
+      empty: "没有找到分组。",
       items: groupOptions.map((name) => ({ id: name, label: formatGroupName(name) })),
       activeId: activeGroup,
       onSelect: setActiveGroup,

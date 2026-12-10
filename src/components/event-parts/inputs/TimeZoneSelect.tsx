@@ -127,11 +127,7 @@ export const TimeZoneSelect = ({
 
       <PopoverContent className="p-0 w-(--radix-popover-trigger-width)" align="start">
         <Command shouldFilter={false} value={highlighted} onValueChange={setHighlighted}>
-          <CommandInput
-            placeholder="Search timezones"
-            value={query}
-            onValueChange={handleQueryChange}
-          />
+          <CommandInput placeholder="搜索时区" value={query} onValueChange={handleQueryChange} />
           <CommandList>
             {filtered.length ? (
               <CommandGroup>
@@ -147,7 +143,7 @@ export const TimeZoneSelect = ({
                 ))}
               </CommandGroup>
             ) : (
-              <CommandEmpty>No timezones found.</CommandEmpty>
+              <CommandEmpty>没有找到时区。</CommandEmpty>
             )}
           </CommandList>
         </Command>

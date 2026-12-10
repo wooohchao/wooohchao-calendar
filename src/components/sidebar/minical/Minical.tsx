@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 
 import { useCalendarNavigation } from "@/contexts/CalendarStateContext"
 
-import { formatMonth } from "@/lib/event-time"
+import { hasChinaHolidayYear } from "@/lib/china-holidays"
 import { jsDateToPlainDate, plainDateToJsDate } from "@/lib/event-time/js-date"
 
 import { ChevronDownIcon } from "@/icons/chevron-down"
@@ -52,6 +52,11 @@ export function Minical() {
           }}
         />
       </EventDotsProvider>
+      {!hasChinaHolidayYear(activeDate.year) && (
+        <p className="px-4 pt-2 text-xs text-muted-foreground">
+          {activeDate.year} 年节假日数据尚未收录
+        </p>
+      )}
     </div>
   )
 }
@@ -61,8 +66,8 @@ const CurrentMonth = () => {
 
   return (
     <h2 className="text-2xl font-bold heading">
-      {formatMonth(activeDate, "long")}{" "}
-      <span className="text-highlight font-normal">{activeDate.year}</span>
+      <span className="text-highlight font-normal">{activeDate.year}年</span>
+      {activeDate.month}月
     </h2>
   )
 }
@@ -77,6 +82,7 @@ const ArrowKeys = () => {
         size="icon-sm"
         round
         tabIndex={-1}
+        aria-label="上个月"
         onClick={() => navigateToDate(activeDate.subtract({ months: 1 }))}
       >
         <ChevronUpIcon className="size-4" />
@@ -86,6 +92,7 @@ const ArrowKeys = () => {
         size="icon-sm"
         round
         tabIndex={-1}
+        aria-label="下个月"
         onClick={() => navigateToDate(activeDate.add({ months: 1 }))}
       >
         <ChevronDownIcon className="size-4" />

@@ -14,7 +14,7 @@ export function SearchButton() {
 
   return (
     <>
-      <ShortcutTooltip text="Search" shortcut="/">
+      <ShortcutTooltip text="搜索" shortcut="/">
         <Button
           id={SEARCH_BUTTON_EL_ID}
           size="icon"
